@@ -21,7 +21,33 @@ const sharp = require('sharp');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const https = require('https');
 const { spawn } = require('child_process');
+
+// Load .env file if present
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath)) {
+  if (typeof process.loadEnvFile === 'function') {
+    try { process.loadEnvFile(envPath); } catch(e) {}
+  } else {
+    try {
+      const content = fs.readFileSync(envPath, 'utf8');
+      content.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) return;
+        const eqIdx = trimmed.indexOf('=');
+        if (eqIdx !== -1) {
+          const k = trimmed.slice(0, eqIdx).trim();
+          let v = trimmed.slice(eqIdx + 1).trim();
+          if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+            v = v.slice(1, -1);
+          }
+          if (process.env[k] === undefined) process.env[k] = v;
+        }
+      });
+    } catch(e) {}
+  }
+}
 
 const { initDB, DB } = require('./db');
 const { initRedis, Cache } = require('./redisClient');
@@ -95,6 +121,87 @@ function requireAuth(req, res, next) {
 
 app.use(authMiddleware);
 
+// Cloudflare Turnstile Verification Helper
+async function verifyTurnstile(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const enforce = process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1';
+
+  // If Turnstile is not enforced and no secret key is present, pass
+  if (!enforce && (!secret || secret === 'x')) {
+    return { success: true };
+  }
+
+  // If secret is placeholder 'x' or empty, bypass in test mode with a warning
+  if (!secret || secret === 'x') {
+    console.warn('[Turnstile] Secret key is placeholder "x" or empty. Skipping verification in dev/test mode.');
+    return { success: true };
+  }
+
+  if (!token) {
+    return { success: false, error: 'Lütfen Turnstile bot doğrulamasını tamamlayın.' };
+  }
+
+  try {
+    const postData = new URLSearchParams({
+      secret: secret,
+      response: token,
+      remoteip: ip || ''
+    }).toString();
+
+    const verifyResult = await new Promise((resolve) => {
+      const request = https.request('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Length': Buffer.byteLength(postData)
+        },
+        timeout: 6000
+      }, (response) => {
+        let body = '';
+        response.on('data', chunk => body += chunk);
+        response.on('end', () => {
+          try {
+            resolve(JSON.parse(body));
+          } catch(e) {
+            resolve({ success: false, error: 'Invalid JSON from Turnstile' });
+          }
+        });
+      });
+
+      request.on('error', (err) => {
+        console.error('[Turnstile] Request error:', err);
+        resolve({ success: false, error: err.message });
+      });
+
+      request.on('timeout', () => {
+        request.destroy();
+        resolve({ success: false, error: 'Turnstile verification timed out' });
+      });
+
+      request.write(postData);
+      request.end();
+    });
+
+    if (!verifyResult.success) {
+      console.warn('[Turnstile] Cloudflare rejected token:', verifyResult['error-codes']);
+      return { success: false, error: 'Güvenlik doğrulaması başarısız oldu (Turnstile). Lütfen tekrar deneyin.' };
+    }
+
+    return { success: true };
+  } catch(err) {
+    console.error('[Turnstile] Verification exception:', err);
+    return { success: false, error: 'Doğrulama servisine bağlanılamadı.' };
+  }
+}
+
+// Config endpoint for client-side keys
+app.get('/api/config', (req, res) => {
+  res.json({
+    turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '',
+    turnstileEnforce: process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1'
+  });
+});
+
 // ============================================================
 // AUTHENTICATION ROUTES
 // ============================================================
@@ -102,7 +209,15 @@ app.use(authMiddleware);
 // Register
 app.post('/api/auth/register', async (req, res) => {
   try {
-    const { email, username, password } = req.body;
+    const { email, username, password, turnstileToken } = req.body;
+    const tokenToVerify = turnstileToken || req.body['cf-turnstile-response'];
+    const clientIp = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+
+    const turnstileCheck = await verifyTurnstile(tokenToVerify, clientIp);
+    if (!turnstileCheck.success) {
+      return res.status(400).json({ error: turnstileCheck.error });
+    }
+
     if (!email || !username || !password) {
       return res.status(400).json({ error: 'E-posta, kullanıcı adı ve şifre zorunludur.' });
     }
@@ -142,7 +257,15 @@ app.post('/api/auth/register', async (req, res) => {
 // Login
 app.post('/api/auth/login', async (req, res) => {
   try {
-    const { login, password } = req.body; // login can be email or username
+    const { login, password, turnstileToken } = req.body; // login can be email or username
+    const tokenToVerify = turnstileToken || req.body['cf-turnstile-response'];
+    const clientIp = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+
+    const turnstileCheck = await verifyTurnstile(tokenToVerify, clientIp);
+    if (!turnstileCheck.success) {
+      return res.status(400).json({ error: turnstileCheck.error });
+    }
+
     if (!login || !password) {
       return res.status(400).json({ error: 'Kullanıcı adı/e-posta ve şifre gereklidir.' });
     }

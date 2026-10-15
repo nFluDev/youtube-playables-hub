@@ -6,7 +6,6 @@ const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
-const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRESQL_URL;
 let pool = null;
 let isPostgres = false;
 
@@ -33,12 +32,16 @@ function saveFallbackData(data) {
 }
 
 async function initDB() {
+  const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRESQL_URL;
   if (DATABASE_URL) {
     try {
+      const isLocal = DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1') || DATABASE_URL.includes('@postgres:');
+      const forceSsl = process.env.PGSSL === 'true' || (!isLocal && !DATABASE_URL.includes('sslmode=disable'));
+
       pool = new Pool({
         connectionString: DATABASE_URL,
-        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-        connectionTimeoutMillis: 3000
+        ssl: forceSsl ? { rejectUnauthorized: false } : false,
+        connectionTimeoutMillis: 8000
       });
 
       // Test connection

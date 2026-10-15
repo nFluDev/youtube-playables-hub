@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style>
     :root {
       --bg-dark: #0b0e14;
@@ -1304,6 +1305,7 @@
           <label>Şifre</label>
           <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
         </div>
+        <div id="loginTurnstileBox" style="margin: 14px 0; min-height: 65px; display: none;"></div>
         <button type="submit" class="form-btn-submit">Giriş Yap</button>
         <div class="form-footer-link">
           <a id="linkForgotPassword">Şifremi Unuttum</a>
@@ -1324,6 +1326,7 @@
           <label>Şifre (En az 6 karakter)</label>
           <input type="password" id="regPassword" required placeholder="••••••••" autocomplete="new-password">
         </div>
+        <div id="registerTurnstileBox" style="margin: 14px 0; min-height: 65px; display: none;"></div>
         <button type="submit" class="form-btn-submit">Hesap Oluştur</button>
       </form>
     </div>
@@ -1598,6 +1601,68 @@
     }
   }
 
+  let turnstileSiteKey = '';
+  let turnstileEnforce = false;
+  let loginTurnstileWidgetId = null;
+  let registerTurnstileWidgetId = null;
+  let loginTurnstileToken = '';
+  let registerTurnstileToken = '';
+
+  async function fetchConfig() {
+    try {
+      const resp = await fetch('/api/config');
+      if (resp.ok) {
+        const conf = await resp.json();
+        turnstileSiteKey = conf.turnstileSiteKey || '';
+        turnstileEnforce = !!conf.turnstileEnforce;
+      }
+    } catch(e) {}
+  }
+
+  function initTurnstileWidget(containerId, isLogin = true) {
+    if (!turnstileSiteKey || turnstileSiteKey === 'x') {
+      const el = document.getElementById(containerId);
+      if (el) el.style.display = 'none';
+      return;
+    }
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.style.display = 'block';
+
+    if (window.turnstile) {
+      try {
+        if (isLogin && loginTurnstileWidgetId !== null) {
+          window.turnstile.reset(loginTurnstileWidgetId);
+          return;
+        }
+        if (!isLogin && registerTurnstileWidgetId !== null) {
+          window.turnstile.reset(registerTurnstileWidgetId);
+          return;
+        }
+
+        const widgetId = window.turnstile.render('#' + containerId, {
+          sitekey: turnstileSiteKey,
+          theme: 'dark',
+          callback: function(token) {
+            if (isLogin) loginTurnstileToken = token;
+            else registerTurnstileToken = token;
+          },
+          'expired-callback': function() {
+            if (isLogin) loginTurnstileToken = '';
+            else registerTurnstileToken = '';
+          }
+        });
+
+        if (isLogin) loginTurnstileWidgetId = widgetId;
+        else registerTurnstileWidgetId = widgetId;
+      } catch(e) {
+        console.warn('Turnstile render notice:', e);
+      }
+    } else {
+      setTimeout(() => initTurnstileWidget(containerId, isLogin), 350);
+    }
+  }
+
   function openAuthModal(mode = 'login') {
     authAlert.style.display = 'none';
     if (mode === 'login') {
@@ -1605,11 +1670,13 @@
       tabAuthRegister.classList.remove('active');
       loginForm.style.display = 'block';
       registerForm.style.display = 'none';
+      initTurnstileWidget('loginTurnstileBox', true);
     } else {
       tabAuthRegister.classList.add('active');
       tabAuthLogin.classList.remove('active');
       registerForm.style.display = 'block';
       loginForm.style.display = 'none';
+      initTurnstileWidget('registerTurnstileBox', false);
     }
     authModal.classList.add('open');
   }
@@ -1631,12 +1698,16 @@
       const resp = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ login, password })
+        body: JSON.stringify({ login, password, turnstileToken: loginTurnstileToken })
       });
       const data = await resp.json();
       if (!resp.ok) {
         authAlert.textContent = data.error || 'Giriş yapılamadı.';
         authAlert.className = 'alert-banner error';
+        if (window.turnstile && loginTurnstileWidgetId !== null) {
+          window.turnstile.reset(loginTurnstileWidgetId);
+        }
+        loginTurnstileToken = '';
         return;
       }
 
@@ -1664,12 +1735,16 @@
       const resp = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, email, password })
+        body: JSON.stringify({ username, email, password, turnstileToken: registerTurnstileToken })
       });
       const data = await resp.json();
       if (!resp.ok) {
         authAlert.textContent = data.error || 'Kayıt oluşturulamadı.';
         authAlert.className = 'alert-banner error';
+        if (window.turnstile && registerTurnstileWidgetId !== null) {
+          window.turnstile.reset(registerTurnstileWidgetId);
+        }
+        registerTurnstileToken = '';
         return;
       }
 
@@ -2370,6 +2445,7 @@
   }
 
   // Init
+  fetchConfig();
   checkAuth();
   loadCatalog();
 })();

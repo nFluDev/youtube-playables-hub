@@ -12,8 +12,11 @@ services:
     environment:
       - PORT=${PORT:-8080}
       - APP_BASE_URL=${APP_BASE_URL:-https://gamehost.dev}
-      - DATABASE_URL=postgres://${POSTGRES_USER:-playables}:${POSTGRES_PASSWORD:-playables_secret}@postgres:5432/${POSTGRES_DB:-playables_hub}
-      - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=${DATABASE_URL:-postgres://${POSTGRES_USER:-playables}:${POSTGRES_PASSWORD:-playables_secret}@postgres:5432/${POSTGRES_DB:-playables_hub}}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+      - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}
+      - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY}
+      - TURNSTILE_ENFORCE=${TURNSTILE_ENFORCE:-false}
       - SMTP_HOST=${SMTP_HOST}
       - SMTP_PORT=${SMTP_PORT:-587}
       - SMTP_SECURE=${SMTP_SECURE:-false}
