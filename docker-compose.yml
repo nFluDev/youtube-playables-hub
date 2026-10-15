@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: playables_app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    environment:
+      - PORT=${PORT:-8080}
+      - APP_BASE_URL=${APP_BASE_URL:-https://gamehost.dev}
+      - DATABASE_URL=postgres://${POSTGRES_USER:-playables}:${POSTGRES_PASSWORD:-playables_secret}@postgres:5432/${POSTGRES_DB:-playables_hub}
+      - REDIS_URL=redis://redis:6379
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_SECURE=${SMTP_SECURE:-false}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - MAIL_FROM=${MAIL_FROM:-Playables Hub <no-reply@gamehost.dev>}
+      - JWT_SECRET=${JWT_SECRET:-yt_playables_super_secure_jwt_secret_2026}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./catalog.json:/app/catalog.json
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - playables_net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: playables_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-playables}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-playables_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-playables_hub}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-playables} -d ${POSTGRES_DB:-playables_hub}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - playables_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: playables_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    networks:
+      - playables_net
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+
+networks:
+  playables_net:
+    driver: bridge
