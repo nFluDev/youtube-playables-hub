@@ -23,13 +23,14 @@ RUN npm ci --only=production
 # Copy application files
 COPY . .
 
-# Ensure upload directory exists
-RUN mkdir -p uploads/avatars
+# Ensure upload, data and persistent games directories exist
+RUN mkdir -p uploads/avatars data games_storage
 
 # Expose default application port
 EXPOSE 8080
 
 ENV NODE_ENV=production
 ENV PORT=8080
+ENV GAMES_DIR=/app/games_storage
 
 CMD ["node", "server.js"]

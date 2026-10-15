@@ -26,8 +26,11 @@ services:
       - JWT_SECRET=${JWT_SECRET:-yt_playables_super_secure_jwt_secret_2026}
       - GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID:-${GOOGLE_CLIENT_ID}}
       - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET:-${GOOGLE_CLIENT_SECRET}}
+      - GAMES_DIR=/app/games_storage
     volumes:
-      - ./uploads:/app/uploads
+      - playables_games:/app/games_storage
+      - playables_data:/app/data
+      - playables_uploads:/app/uploads
       - ./catalog.json:/app/catalog.json
     depends_on:
       postgres:
@@ -72,6 +75,12 @@ volumes:
   pgdata:
     driver: local
   redisdata:
+    driver: local
+  playables_games:
+    driver: local
+  playables_data:
+    driver: local
+  playables_uploads:
     driver: local
 
 networks:

@@ -16,4 +16,5 @@ Thumbs.db
 # Local data & uploads
 data/
 uploads/
+games_storage/
 *.log

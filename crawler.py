@@ -19,6 +19,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT_DIR = "/Users/naer/code/Playables"
+GAMES_DIR = os.environ.get("GAMES_DIR") or ("/app/games_storage" if os.path.exists("/app/games_storage") else (os.path.join(ROOT_DIR, "games_storage") if os.path.exists(os.path.join(ROOT_DIR, "games_storage")) else ROOT_DIR))
 MOCK_SCRIPT_REF = '<script src="../playables_api_mock.js"></script>'
 
 BASE64_VALUES = [64] * 123
@@ -41,13 +42,21 @@ def decode_uuid(t):
 
 def get_game_asset_url(playable_id):
     url = f"https://www.youtube.com/playables/{playable_id}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"})
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+        "Cookie": "SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiA_LyaBg; CONSENT=PENDING+999; PREF=hl=en&gl=US",
+        "Accept-Language": "en-US,en;q=0.9"
+    }
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             content = resp.read().decode('utf-8', errors='ignore')
-            m = re.search(r'https://([0-9]+\.playables\.usercontent\.goog[^\"\\><\s]+)', content)
+            m = re.search(r'https://([a-zA-Z0-9_-]+\.playables\.usercontent\.goog[^\s\"\\><]+)', content)
             if m:
                 return m.group(0).split('#')[0]
+            m_h5 = re.search(r'https://([a-zA-Z0-9_-]+\.h5games\.usercontent\.goog\/v\/[a-zA-Z0-9_-]+)', content)
+            if m_h5:
+                return m_h5.group(0).rstrip('/') + '/'
     except Exception as e:
         print(f"Error getting asset url for {playable_id}: {e}")
     return None
@@ -168,7 +177,7 @@ def download_full_game(game_info):
     pid = game_info.get("id")
     title = game_info.get("title", pid)
     folder_name = game_info.get("folder") or re.sub(r'[^a-zA-Z0-9]', '', title) or pid
-    dest_dir = os.path.join(ROOT_DIR, folder_name)
+    dest_dir = os.path.join(GAMES_DIR, folder_name)
     os.makedirs(dest_dir, exist_ok=True)
 
     print(f"\n[Crawler] Processing: {title} ({folder_name})")

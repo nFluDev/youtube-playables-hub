@@ -62,8 +62,10 @@ const APP_BASE_URL = process.env.APP_BASE_URL || 'https://gamehost.dev';
 
 // Directories & Logging
 const ROOT_DIR = __dirname;
+const GAMES_DIR = process.env.GAMES_DIR || (fs.existsSync('/app/games_storage') ? '/app/games_storage' : (fs.existsSync(path.join(ROOT_DIR, 'games_storage')) ? path.join(ROOT_DIR, 'games_storage') : ROOT_DIR));
 const UPLOADS_DIR = path.join(ROOT_DIR, 'uploads', 'avatars');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
+if (!fs.existsSync(GAMES_DIR)) fs.mkdirSync(GAMES_DIR, { recursive: true });
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -134,7 +136,7 @@ function getCatalogData() {
       const data = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
       for (const item of data) {
         const folder = item.folder || '';
-        item.downloaded = fs.existsSync(path.join(ROOT_DIR, folder, 'index.html'));
+        item.downloaded = fs.existsSync(path.join(GAMES_DIR, folder, 'index.html')) || fs.existsSync(path.join(ROOT_DIR, folder, 'index.html'));
       }
       return data;
     } catch(e) {}
@@ -160,6 +162,7 @@ refreshCatalogMemory();
 // Persistent CDN base cache
 const CDN_CACHE_FILE = path.join(DATA_DIR, 'cdn_cache.json');
 let cdnCache = {
+  'UgkxD3iHVBZTkey8a05ojll5AcDGOzBXLoxg': 'https://8188165725076780743.playables.usercontent.goog/v/assets',
   'UgkxsX459dZ33oB1zBw9b6jY0a24pP2g-wGg': 'https://8188165725076780743.playables.usercontent.goog/v/assets',
   'UgkxOm-zPX_YR9AfOEF1fLWmlCJijsX1ln3I': 'https://11577208973524487768.playables.usercontent.goog/v/assets',
   'UgkxDkks9XN7WRP4-czcPEz02qBjt3_7Kv2j': 'https://12198422295069170377.playables.usercontent.goog/v/assets'
@@ -186,7 +189,9 @@ async function resolveGameCdnBase(gameId) {
     const url = `https://www.youtube.com/playables/${gameId}`;
     const req = https.get(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+        'Cookie': 'SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiA_LyaBg; CONSENT=PENDING+999; PREF=hl=en&gl=US',
+        'Accept-Language': 'en-US,en;q=0.9'
       },
       timeout: 10000
     }, (res) => {
@@ -265,10 +270,14 @@ app.use(async (req, res, next) => {
     return next(); // Not a game folder
   }
 
-  const localFile = path.join(ROOT_DIR, game.folder, subPath || 'index.html');
-  if (fs.existsSync(localFile) && fs.statSync(localFile).size > 0) {
+  const localFileInGames = path.join(GAMES_DIR, game.folder, subPath || 'index.html');
+  const localFileInRoot = path.join(ROOT_DIR, game.folder, subPath || 'index.html');
+  if ((fs.existsSync(localFileInGames) && fs.statSync(localFileInGames).size > 0) ||
+      (fs.existsSync(localFileInRoot) && fs.statSync(localFileInRoot).size > 0)) {
     return next(); // Static middleware serves it locally
   }
+
+  const localFile = localFileInGames;
 
   // Asset missing locally! Fetch dynamically from Google Playables CDN and save to disk
   try {
@@ -344,6 +353,14 @@ app.use(async (req, res, next) => {
 
 // Static file routes
 app.use('/uploads/avatars', express.static(UPLOADS_DIR, { maxAge: '7d' }));
+if (GAMES_DIR !== ROOT_DIR) {
+  app.use(express.static(GAMES_DIR, {
+    extensions: ['html', 'htm'],
+    setHeaders: (res, path) => {
+      res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    }
+  }));
+}
 app.use(express.static(ROOT_DIR, {
   extensions: ['html', 'htm'],
   setHeaders: (res, path) => {

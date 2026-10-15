@@ -15,6 +15,7 @@ import urllib.request
 from crawler import download_full_game, get_game_asset_url
 
 ROOT_DIR = "/Users/naer/code/Playables"
+GAMES_DIR = os.environ.get("GAMES_DIR") or ("/app/games_storage" if os.path.exists("/app/games_storage") else (os.path.join(ROOT_DIR, "games_storage") if os.path.exists(os.path.join(ROOT_DIR, "games_storage")) else ROOT_DIR))
 API_KEY = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8"
 BROWSE_URL = f"https://www.youtube.com/youtubei/v1/browse?key={API_KEY}"
 
@@ -146,11 +147,13 @@ def run_sync_cycle():
         else:
             # CHECK FOR UPDATE ON EXISTING GAME
             existing = catalog_map[pid]
+            is_downloaded = existing.get('downloaded') or os.path.exists(os.path.join(GAMES_DIR, existing.get('folder', ''), 'index.html')) or os.path.exists(os.path.join(ROOT_DIR, existing.get('folder', ''), 'index.html'))
+            existing['downloaded'] = is_downloaded
             # If already downloaded, check if remote hash changed
-            if existing.get('downloaded'):
+            if is_downloaded:
                 remote_url = get_game_asset_url(pid)
                 if remote_url:
-                    m_hash = re.search(r'https://([0-9]+)\.playables\.usercontent\.goog', remote_url)
+                    m_hash = re.search(r'https://([a-zA-Z0-9_-]+)\.(?:playables|h5games)\.usercontent\.goog', remote_url)
                     curr_hash = m_hash.group(1) if m_hash else None
                     if curr_hash and existing.get('version_hash') and curr_hash != existing.get('version_hash'):
                         print(f"[Sync] 🔄 UPDATE DETECTED for {title}: {existing.get('version_hash')} -> {curr_hash}")
