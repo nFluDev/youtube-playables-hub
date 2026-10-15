@@ -464,12 +464,16 @@ async function verifyTurnstile(token, ip) {
   }
 }
 
+// Google OAuth 2.0 Credentials
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_OAUTH_CLIENT_ID || process.env.GOOGLE_CLIENT_ID || '';
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_OAUTH_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET || '';
+
 // Config endpoint for client-side keys
 app.get('/api/config', (req, res) => {
   res.json({
     turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SITE_KEY !== 'x') ? process.env.TURNSTILE_SITE_KEY : '',
     turnstileEnforce: process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1',
-    googleClientId: process.env.GOOGLE_CLIENT_ID || ''
+    googleClientId: GOOGLE_CLIENT_ID
   });
 });
 
@@ -570,15 +574,53 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// Google OAuth Sign-In
+// Google OAuth Sign-In (Supports both GIS ID Token & OAuth Code flow)
 app.post('/api/auth/google', async (req, res) => {
   try {
-    const { credential } = req.body;
-    if (!credential) {
-      return res.status(400).json({ error: 'Google kimlik bilgisi (credential) eksik.' });
+    let { credential, code, redirect_uri } = req.body;
+
+    // If an authorization code was sent, exchange it for tokens with Google
+    if (!credential && code) {
+      if (!GOOGLE_CLIENT_SECRET) {
+        return res.status(500).json({ error: 'Sunucuda GOOGLE_OAUTH_CLIENT_SECRET tanımlanmamış.' });
+      }
+
+      const postParams = new URLSearchParams({
+        code: code,
+        client_id: GOOGLE_CLIENT_ID,
+        client_secret: GOOGLE_CLIENT_SECRET,
+        redirect_uri: redirect_uri || 'postmessage',
+        grant_type: 'authorization_code'
+      }).toString();
+
+      const tokenData = await new Promise((resolve, reject) => {
+        const tokenReq = https.request('https://oauth2.googleapis.com/token', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Content-Length': Buffer.byteLength(postParams)
+          }
+        }, (tRes) => {
+          let b = '';
+          tRes.on('data', c => b += c);
+          tRes.on('end', () => {
+            try { resolve(JSON.parse(b)); }
+            catch(e) { reject(new Error('Google token parse hatası.')); }
+          });
+        });
+        tokenReq.on('error', reject);
+        tokenReq.write(postParams);
+        tokenReq.end();
+      });
+
+      credential = tokenData.id_token;
     }
 
-    // Verify token with Google TokenInfo API
+    if (!credential) {
+      return res.status(400).json({ error: 'Google kimlik bilgisi (credential veya code) eksik.' });
+    }
+
+    // Verify ID token with Google TokenInfo API
     const googleVerifyUrl = `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`;
     const googleData = await new Promise((resolve, reject) => {
       https.get(googleVerifyUrl, (gRes) => {

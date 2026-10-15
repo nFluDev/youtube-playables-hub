@@ -22,8 +22,10 @@ services:
       - SMTP_SECURE=${SMTP_SECURE:-false}
       - SMTP_USER=${SMTP_USER}
       - SMTP_PASS=${SMTP_PASS}
-      - MAIL_FROM=${MAIL_FROM:-Playables Hub <no-reply@gamehost.dev>}
+      - MAIL_FROM=${MAIL_FROM:-GameHost <no-reply@gamehost.dev>}
       - JWT_SECRET=${JWT_SECRET:-yt_playables_super_secure_jwt_secret_2026}
+      - GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID:-${GOOGLE_CLIENT_ID}}
+      - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET:-${GOOGLE_CLIENT_SECRET}}
     volumes:
       - ./uploads:/app/uploads
       - ./catalog.json:/app/catalog.json
