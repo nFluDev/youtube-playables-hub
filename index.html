@@ -1719,19 +1719,22 @@
 
   function renderUserPanel() {
     if (currentUser) {
-      const initial = (currentUser.username || 'U')[0].toUpperCase();
+      const isLocal = !!currentUser.is_local;
+      const initial = isLocal ? '🎮' : (currentUser.username || 'U')[0].toUpperCase();
       const avatarHtml = currentUser.avatar_url
         ? `<img src="${currentUser.avatar_url}" class="user-avatar-mini" alt="${currentUser.username}">`
-        : `<div class="user-avatar-mini">${initial}</div>`;
+        : `<div class="user-avatar-mini" style="${isLocal ? 'background: linear-gradient(135deg, #10b981, #059669); font-size: 16px;' : ''}">${initial}</div>`;
 
-      const styleTitle = (currentUser.gamerStyle && currentUser.gamerStyle.title) ? currentUser.gamerStyle.title : 'Oyuncu';
+      const styleTitle = isLocal
+        ? '🟢 Dockersız Yerel Mod'
+        : ((currentUser.gamerStyle && currentUser.gamerStyle.title) ? currentUser.gamerStyle.title : 'Oyuncu');
 
       userPanel.innerHTML = `
-        <div class="user-pill" id="btnOpenProfile">
+        <div class="user-pill ${isLocal ? 'user-pill-local' : ''}" id="btnOpenProfile" title="${isLocal ? 'Lokal Mod Aktif (Giriş Gerekmez)' : 'Kullanıcı Profili'}" style="${isLocal ? 'border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.08);' : ''}">
           ${avatarHtml}
           <div class="user-info-mini">
             <span class="user-name-mini">${escapeHtml(currentUser.username)}</span>
-            <span class="user-style-mini">${escapeHtml(styleTitle)}</span>
+            <span class="user-style-mini" style="${isLocal ? 'color: #34d399; font-weight: 600;' : ''}">${escapeHtml(styleTitle)}</span>
           </div>
         </div>
       `;
@@ -2059,7 +2062,13 @@
   // Profile Modal & Avatar Upload
   function openProfileModal() {
     if (!currentUser) return;
-    profileAlert.style.display = 'none';
+    if (currentUser.is_local) {
+      profileAlert.textContent = '🏠 Dockersız Yerel Mod Aktif: Giriş yapmanıza gerek yoktur. Tüm oyunları doğrudan reklamsız oynayabilir, favorilerinizi ve oynama istatistiklerinizi yerel veritabanında kalıcı olarak saklayabilirsiniz.';
+      profileAlert.className = 'auth-alert auth-success';
+      profileAlert.style.display = 'block';
+    } else {
+      profileAlert.style.display = 'none';
+    }
     profileUsername.textContent = currentUser.username;
     profileEmail.textContent = currentUser.email;
 

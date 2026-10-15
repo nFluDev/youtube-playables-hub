@@ -60,6 +60,10 @@ const PORT = parseInt(process.env.PORT || '8001');
 const JWT_SECRET = process.env.JWT_SECRET || 'gamehost_super_secure_jwt_secret_2026';
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://gamehost.dev';
 
+// Environment & Docker Detection
+const IS_DOCKER = fs.existsSync('/.dockerenv') || fs.existsSync('/run/.containerenv') || process.env.IS_DOCKER === 'true' || process.env.GAMES_DIR === '/app/games_storage';
+const IS_LOCAL_MODE = !IS_DOCKER || process.env.LOCAL_MODE === 'true' || process.env.NODE_ENV === 'development' || !process.env.DATABASE_URL;
+
 // Directories & Logging
 const ROOT_DIR = __dirname;
 const GAMES_DIR = process.env.GAMES_DIR || (fs.existsSync('/app/games_storage') ? '/app/games_storage' : (fs.existsSync(path.join(ROOT_DIR, 'games_storage')) ? path.join(ROOT_DIR, 'games_storage') : ROOT_DIR));
@@ -432,15 +436,24 @@ function authMiddleware(req, res, next) {
     if (parts.length === 2 && parts[0] === 'Bearer') token = parts[1];
   }
 
-  if (!token) {
-    req.user = null;
-    return next();
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET);
+      req.user = decoded;
+      return next();
+    } catch(e) {}
   }
 
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = decoded;
-  } catch(e) {
+  // Automatic Local Mode (Dockersız / Localhost): If no token, auto-assign local gamer profile!
+  const isReqLocal = req.hostname === 'localhost' || req.hostname === '127.0.0.1' || req.ip === '127.0.0.1' || req.ip === '::1';
+  if (IS_LOCAL_MODE || isReqLocal) {
+    req.user = {
+      id: 1,
+      email: 'local@gamehost.dev',
+      username: 'Yerel Oyuncu',
+      is_local: true
+    };
+  } else {
     req.user = null;
   }
   next();
@@ -448,6 +461,11 @@ function authMiddleware(req, res, next) {
 
 function requireAuth(req, res, next) {
   if (!req.user) {
+    const isReqLocal = req.hostname === 'localhost' || req.hostname === '127.0.0.1' || req.ip === '127.0.0.1' || req.ip === '::1';
+    if (IS_LOCAL_MODE || isReqLocal) {
+      req.user = { id: 1, email: 'local@gamehost.dev', username: 'Yerel Oyuncu', is_local: true };
+      return next();
+    }
     return res.status(401).json({ error: 'Bu işlem için giriş yapmalısınız.' });
   }
   next();
@@ -533,9 +551,12 @@ const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_OAUTH_CLIENT_SECRET || process.e
 
 // Config endpoint for client-side keys
 app.get('/api/config', (req, res) => {
+  const isReqLocal = req.hostname === 'localhost' || req.hostname === '127.0.0.1' || req.ip === '127.0.0.1' || req.ip === '::1';
+  const isLocal = IS_LOCAL_MODE || isReqLocal;
   res.json({
-    turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SITE_KEY !== 'x') ? process.env.TURNSTILE_SITE_KEY : '',
-    turnstileEnforce: process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1',
+    isLocalMode: isLocal,
+    turnstileSiteKey: isLocal ? '' : ((process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SITE_KEY !== 'x') ? process.env.TURNSTILE_SITE_KEY : ''),
+    turnstileEnforce: isLocal ? false : (process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1'),
     googleClientId: GOOGLE_CLIENT_ID
   });
 });
@@ -755,8 +776,20 @@ app.get('/api/auth/me', async (req, res) => {
     return res.json({ authenticated: false, user: null });
   }
   try {
-    const user = await DB.findUserById(req.user.id);
-    if (!user) return res.json({ authenticated: false, user: null });
+    let user = await DB.findUserById(req.user.id);
+    if (!user) {
+      if (req.user.is_local) {
+        user = {
+          id: 1,
+          email: 'local@gamehost.dev',
+          username: 'Yerel Oyuncu',
+          avatar_url: null,
+          created_at: new Date().toISOString()
+        };
+      } else {
+        return res.json({ authenticated: false, user: null });
+      }
+    }
     const favorites = await DB.getUserFavorites(user.id);
     const playStats = await DB.getUserPlayStats(user.id);
 
@@ -766,11 +799,13 @@ app.get('/api/auth/me', async (req, res) => {
 
     res.json({
       authenticated: true,
+      isLocalMode: !!req.user.is_local || IS_LOCAL_MODE,
       user: {
         ...user,
         favorites,
         playStats,
-        gamerStyle: style
+        gamerStyle: style,
+        is_local: !!req.user.is_local
       }
     });
   } catch(err) {
@@ -1170,6 +1205,8 @@ async function start() {
     console.log(`📍 Local:   http://localhost:${PORT}`);
     console.log(`🌐 Public:  ${APP_BASE_URL}`);
     console.log(`💾 DB:      ${DB.isPostgres() ? 'PostgreSQL' : 'Persistent Local Storage'}`);
+    console.log(`🚀 Mod:     ${IS_LOCAL_MODE ? '🟢 Dockersız Yerel Mod (Giriş Gerekmez, Kalıcı Oyun Arşivi)' : '🌐 Bulut Modu (Docker / Dokploy)'}`);
+    console.log(`📁 Oyunlar: ${GAMES_DIR}`);
     console.log('==================================================');
   });
 }

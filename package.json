@@ -1,9 +1,12 @@
 {
   "name": "playables",
   "version": "1.0.0",
-  "description": "",
-  "main": "playables_api_mock.js",
+  "description": "YouTube Playables Hub - Offline & Ad-Free Game Platform",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "LOCAL_MODE=true node server.js",
+    "sync": "python3 sync_engine.py",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

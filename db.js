@@ -15,12 +15,25 @@ if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 const FALLBACK_DB_PATH = path.join(DATA_DIR, 'local_db.json');
 
 function getFallbackData() {
+  let data = { users: [], favorites: [], playStats: [], gameSaves: [], passwordResets: [] };
   if (fs.existsSync(FALLBACK_DB_PATH)) {
     try {
-      return JSON.parse(fs.readFileSync(FALLBACK_DB_PATH, 'utf-8'));
+      data = { ...data, ...JSON.parse(fs.readFileSync(FALLBACK_DB_PATH, 'utf-8')) };
     } catch(e) {}
   }
-  return { users: [], favorites: [], playStats: [], gameSaves: [], passwordResets: [] };
+  // Guarantee local player profile exists (id: 1) for Dockersız Local Play
+  if (!data.users.some(u => u.id === 1)) {
+    data.users.unshift({
+      id: 1,
+      email: 'local@gamehost.dev',
+      username: 'Yerel Oyuncu',
+      password_hash: 'local_nopassword',
+      avatar_url: null,
+      created_at: new Date().toISOString()
+    });
+    saveFallbackData(data);
+  }
+  return data;
 }
 
 function saveFallbackData(data) {
@@ -113,6 +126,10 @@ async function initDB() {
           used BOOLEAN DEFAULT FALSE,
           created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
         );
+
+        INSERT INTO users (id, email, username, password_hash)
+        VALUES (1, 'local@gamehost.dev', 'Yerel Oyuncu', 'local_nopassword')
+        ON CONFLICT (id) DO NOTHING;
       `);
       client.release();
       return;
