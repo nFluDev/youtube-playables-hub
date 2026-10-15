@@ -1,0 +1,20 @@
+
+眩晕.png
+size: 301,232
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 232, 163
+  size: 67, 67
+  orig: 67, 73
+  offset: 0, 3
+  index: -1
+圈
+  rotate: false
+  xy: 2, 2
+  size: 228, 228
+  orig: 228, 228
+  offset: 0, 0
+  index: -1

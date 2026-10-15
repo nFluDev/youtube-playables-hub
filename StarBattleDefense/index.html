@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+
+  <title>Star Battle Defense</title>
+
+  <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1, minimum-scale=1,maximum-scale=1"/>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="renderer" content="webkit"/>
+  <meta name="force-rendering" content="webkit"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <meta name="full-screen" content="yes"/>
+  <meta name="x5-fullscreen" content="true"/>
+  <meta name="360-fullscreen" content="true"/>
+
+  <meta name="x5-page-mode" content="app">
+
+  <link rel="stylesheet" type="text/css" href="style-mobile.25fc5.css"/>
+  <link rel="icon" href="favicon.8de18.ico"/>
+
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; }
+    #GameCanvas { background: #000; }
+    #splash { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+  <div id="splash">
+    <div class="progress-bar stripes">
+      <span style="width: 0%"></span>
+    </div>
+  </div>
+
+<!-- ============================================================
+     LOCAL YOUTUBE PLAYABLES API MOCK
+     Replaces https://www.youtube.com/game_api/v1
+     - Mocks all ytgame.game and ytgame.ads APIs
+     - requestRewardedAd ALWAYS returns true (auto-approves rewards)
+     - requestInterstitialAd ALWAYS returns true
+     - saveData/loadData use localStorage
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  // --- localStorage-based save/load ---
+  var SAVE_KEY = 'StarBattleDefense_saveData';
+
+  // --- Mock YouTube Game API (ytgame namespace) ---
+  window.ytgame = {
+    game: {
+      firstFrameReady: function () {
+        console.log('[LocalMock] ytgame.game.firstFrameReady()');
+      },
+      gameReady: function () {
+        console.log('[LocalMock] ytgame.game.gameReady()');
+      },
+      saveData: function (data) {
+        console.log('[LocalMock] ytgame.game.saveData()', data ? data.length + ' chars' : 'empty');
+        try {
+          localStorage.setItem(SAVE_KEY, data || '');
+        } catch (e) {
+          console.warn('[LocalMock] saveData localStorage error', e);
+        }
+        return Promise.resolve();
+      },
+      loadData: function () {
+        var data = '';
+        try {
+          data = localStorage.getItem(SAVE_KEY) || '';
+        } catch (e) {
+          console.warn('[LocalMock] loadData localStorage error', e);
+        }
+        console.log('[LocalMock] ytgame.game.loadData() ->', data ? data.length + ' chars' : 'empty');
+        return Promise.resolve(data);
+      }
+    },
+    ads: {
+      // ★★★ REWARDED AD: Always returns true (reward granted) ★★★
+      requestRewardedAd: function (rewardId) {
+        console.log('[LocalMock] ★ requestRewardedAd("' + rewardId + '") -> AUTO-APPROVED (true)');
+        return Promise.resolve(true);
+      },
+      // ★★★ INTERSTITIAL AD: Always returns true (ad "watched") ★★★
+      requestInterstitialAd: function () {
+        console.log('[LocalMock] ★ requestInterstitialAd() -> AUTO-APPROVED (true)');
+        return Promise.resolve(true);
+      }
+    },
+    engagement: {
+      sendScore: function (scoreObj) {
+        console.log('[LocalMock] sendScore:', scoreObj);
+        return Promise.resolve();
+      }
+    },
+    system: {
+      onPause: function (cb) { console.log('[LocalMock] onPause registered'); },
+      onResume: function (cb) { console.log('[LocalMock] onResume registered'); },
+    }
+  };
+
+  // --- Flags the game index.html template checks ---
+  window.__YOUTUBE_PLAYABLES__ = true;
+  window.getLocationHash = function () { return window.location.hash; };
+  window.getCurrentSdkUrl = function () { return null; };
+  window.loadYTGame = function () {};
+  window.enableSendingResourceLoadedEvents = false;
+
+  console.log('[LocalMock] YouTube Playables API mock initialized (ads auto-approved)');
+})();
+</script>
+
+<!-- YoutubeBridge (from original template) -->
+<script>
+(function () {
+  window.__YT_DEBUG_LOGS__ = window.__YT_DEBUG_LOGS__ || [];
+  function ytDebugLog(message) {
+    console.warn('[YTTemplate]', message);
+    window.__YT_DEBUG_LOGS__.push('[template] ' + Date.now() + ' ' + message);
+    if (document.body) {
+      document.body.dataset.ytLastLog = '[template] ' + message;
+      document.body.dataset.ytStage = 'template-' + message.replace(/\s+/g, '-');
+    }
+    if (window.__YT_DEBUG_LOGS__.length > 100) {
+      window.__YT_DEBUG_LOGS__.splice(0, window.__YT_DEBUG_LOGS__.length - 100);
+    }
+  }
+
+  function stringifyError(error) {
+    if (!error) return '';
+    if (error.stack) return error.stack;
+    if (error.message) return error.message;
+    try { return JSON.stringify(error); } catch (e) { return String(error); }
+  }
+
+  function ytRuntimeError(stage, error) {
+    var message = stage + ': ' + stringifyError(error);
+    console.error('[YTTemplate]', message);
+    window.__YT_DEBUG_LOGS__.push('[template-error] ' + Date.now() + ' ' + message);
+    if (window.__YT_DEBUG_LOGS__.length > 100) {
+      window.__YT_DEBUG_LOGS__.splice(0, window.__YT_DEBUG_LOGS__.length - 100);
+    }
+    if (document.body) {
+      document.body.dataset.ytStage = stage;
+      document.body.dataset.ytLastLog = '[template-error] ' + message;
+    }
+  }
+
+  window.addEventListener('error', function (event) {
+    ytRuntimeError('runtime-error', event && (event.error || event.message));
+  });
+
+  window.addEventListener('unhandledrejection', function (event) {
+    ytRuntimeError('promise-error', event && event.reason);
+  });
+
+  var state = { firstFrameReady: false, gameReady: false };
+
+  function safePromise(value) {
+    return Promise.resolve(value).catch(function (err) {
+      console.warn('[YouTubeBridge]', err);
+      return false;
+    });
+  }
+
+  function stringifyAdError(error) {
+    if (!error) return '';
+    var parts = [];
+    if (error.errorType) parts.push('errorType=' + error.errorType);
+    if (error.message) parts.push('message=' + error.message);
+    if (!parts.length) {
+      try { parts.push(JSON.stringify(error)); } catch (e) { parts.push(String(error)); }
+    }
+    return parts.join(' ');
+  }
+
+  function gameApi() {
+    return window.ytgame && window.ytgame.game;
+  }
+
+  window.YoutubeBridge = {
+    firstFrameReady: function () {
+      if (state.firstFrameReady) return;
+      state.firstFrameReady = true;
+      ytDebugLog('firstFrameReady');
+      var game = gameApi();
+      if (game && game.firstFrameReady) game.firstFrameReady();
+    },
+    gameReady: function () {
+      if (state.gameReady) return;
+      if (!state.firstFrameReady) this.firstFrameReady();
+      state.gameReady = true;
+      ytDebugLog('gameReady');
+      var game = gameApi();
+      if (game && game.gameReady) game.gameReady();
+    },
+    /**
+     * ★★★ MODIFIED: requestRewardedAd ALWAYS resolves true ★★★
+     * Even if the ads SDK were missing, this returns true so the game
+     * grants the reward without requiring an actual ad view.
+     */
+    requestRewardedAd: function (rewardId) {
+      ytDebugLog('requestRewardedAd ' + (rewardId || '') + ' -> AUTO-APPROVE');
+      // Always grant the reward
+      return Promise.resolve(true);
+    },
+    /**
+     * ★★★ MODIFIED: requestInterstitialAd ALWAYS resolves true ★★★
+     */
+    requestInterstitialAd: function () {
+      ytDebugLog('requestInterstitialAd -> AUTO-APPROVE');
+      return Promise.resolve(true);
+    },
+    sendScore: function (score) {
+      var engagement = window.ytgame && window.ytgame.engagement;
+      if (!engagement || !engagement.sendScore) return Promise.resolve();
+      return safePromise(engagement.sendScore({ value: Math.max(0, Math.floor(score || 0)) }));
+    },
+    saveData: function (data) {
+      var game = gameApi();
+      if (!game || !game.saveData) return Promise.resolve();
+      return safePromise(game.saveData(data || ''));
+    },
+    loadData: function () {
+      var game = gameApi();
+      if (!game || !game.loadData) return Promise.resolve('');
+      return safePromise(game.loadData()).then(function (data) {
+        return data || '';
+      });
+    }
+  };
+})();
+</script>
+
+<script src="src/settings.3d295.js" charset="utf-8"></script>
+
+<script>
+// Skip Cocos splash screen
+(function () {
+  try {
+    var s = window._CCSettings;
+    if (s) {
+      if (s.splashScreen) {
+        s.splashScreen.totalTime = 0;
+        s.splashScreen.base64src = '';
+      } else {
+        s.splashScreen = {
+          totalTime: 0,
+          base64src: '',
+          effect: 0,
+          clearColor: { r: 0, g: 0, b: 0, a: 1 },
+          displayRatio: 0.4,
+          autoFit: true
+        };
+      }
+    }
+  } catch (e) {
+    console.warn('[YTTemplate] disable splash failed', e);
+  }
+})();
+</script>
+
+<script src="main.1512b.js" charset="utf-8"></script>
+
+<script type="text/javascript">
+(function () {
+    if (typeof VConsole !== 'undefined') {
+        window.vConsole = new VConsole();
+    }
+
+    var debug = window._CCSettings.debug;
+
+    function loadScript (moduleName, cb) {
+      function scriptLoaded () {
+          document.body.removeChild(domScript);
+          domScript.removeEventListener('load', scriptLoaded, false);
+          cb && cb();
+      };
+      var domScript = document.createElement('script');
+      domScript.async = true;
+      domScript.src = moduleName;
+      domScript.addEventListener('load', scriptLoaded, false);
+      document.body.appendChild(domScript);
+    }
+
+    loadScript(debug ? 'cocos2d-js.js' : 'cocos2d-js-min.5bfe0.js', function () {
+      if (CC_PHYSICS_BUILTIN || CC_PHYSICS_CANNON) {
+        loadScript(debug ? 'physics.js' : 'physics-min.js', window.boot);
+      }
+      else {
+        window.boot();
+      }
+    });
+})();
+</script>
+</body>
+</html>

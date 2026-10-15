@@ -1,0 +1,55 @@
+
+se05.png
+size: 301,143
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+怪物/吞噬者-爪子1
+  rotate: true
+  xy: 235, 6
+  size: 23, 36
+  orig: 23, 36
+  offset: 0, 0
+  index: -1
+怪物/吞噬者-爪子2
+  rotate: false
+  xy: 278, 59
+  size: 21, 33
+  orig: 21, 33
+  offset: 0, 0
+  index: -1
+怪物/吞噬者-翅膀1
+  rotate: false
+  xy: 143, 7
+  size: 90, 51
+  orig: 90, 51
+  offset: 0, 0
+  index: -1
+怪物/吞噬者-翅膀2
+  rotate: false
+  xy: 232, 94
+  size: 61, 47
+  orig: 61, 47
+  offset: 0, 0
+  index: -1
+怪物/吞噬者-身体
+  rotate: false
+  xy: 2, 2
+  size: 139, 139
+  orig: 139, 139
+  offset: 0, 0
+  index: -1
+烟雾ww
+  rotate: false
+  xy: 143, 60
+  size: 87, 81
+  orig: 87, 81
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 235, 31
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1

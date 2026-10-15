@@ -1,0 +1,83 @@
+
+农民.png
+size: 122, 78
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+农民/气
+  rotate: true
+  xy: 84, 47
+  size: 29, 36
+  orig: 29, 36
+  offset: 0, 0
+  index: -1
+农民/激光0
+  rotate: false
+  xy: 110, 7
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+农民/激光1
+  rotate: false
+  xy: 96, 3
+  size: 12, 15
+  orig: 13, 17
+  offset: 0, 1
+  index: -1
+农民/激光2
+  rotate: false
+  xy: 82, 25
+  size: 18, 17
+  orig: 19, 17
+  offset: 0, 0
+  index: -1
+农民/激光3
+  rotate: false
+  xy: 38, 2
+  size: 29, 21
+  orig: 29, 23
+  offset: 0, 1
+  index: -1
+农民/激光4
+  rotate: false
+  xy: 2, 3
+  size: 34, 23
+  orig: 34, 25
+  offset: 0, 1
+  index: -1
+农民/激光5
+  rotate: false
+  xy: 44, 25
+  size: 36, 17
+  orig: 37, 19
+  offset: 1, 1
+  index: -1
+农民/火
+  rotate: false
+  xy: 102, 20
+  size: 17, 25
+  orig: 17, 25
+  offset: 0, 0
+  index: -1
+农民/矿
+  rotate: true
+  xy: 69, 3
+  size: 20, 25
+  orig: 20, 25
+  offset: 0, 0
+  index: -1
+农民/身体
+  rotate: false
+  xy: 2, 28
+  size: 40, 48
+  orig: 43, 50
+  offset: 1, 1
+  index: -1
+农民/阴影
+  rotate: false
+  xy: 44, 44
+  size: 38, 32
+  orig: 40, 32
+  offset: 1, 0
+  index: -1

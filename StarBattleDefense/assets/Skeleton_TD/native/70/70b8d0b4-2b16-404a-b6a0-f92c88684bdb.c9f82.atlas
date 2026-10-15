@@ -1,0 +1,13 @@
+
+喷火兵tx.png
+size: 91,85
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+烟雾ww
+  rotate: false
+  xy: 2, 2
+  size: 87, 81
+  orig: 87, 81
+  offset: 0, 0
+  index: -1

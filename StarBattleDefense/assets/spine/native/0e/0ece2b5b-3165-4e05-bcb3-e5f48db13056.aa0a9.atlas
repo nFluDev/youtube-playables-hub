@@ -1,0 +1,83 @@
+
+基地.png
+size: 711, 287
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+基地
+  rotate: false
+  xy: 551, 186
+  size: 142, 99
+  orig: 161, 116
+  offset: 11, 17
+  index: -1
+基地2
+  rotate: true
+  xy: 332, 2
+  size: 154, 85
+  orig: 161, 116
+  offset: 1, 6
+  index: -1
+基地3
+  rotate: false
+  xy: 467, 17
+  size: 142, 111
+  orig: 161, 116
+  offset: 11, 5
+  index: -1
+基地yy
+  rotate: true
+  xy: 471, 130
+  size: 155, 78
+  orig: 161, 116
+  offset: 3, 2
+  index: -1
+基地楼梯
+  rotate: false
+  xy: 654, 153
+  size: 36, 31
+  orig: 161, 116
+  offset: 29, 6
+  index: -1
+基地白旗1
+  rotate: true
+  xy: 603, 144
+  size: 40, 49
+  orig: 42, 49
+  offset: 1, 0
+  index: -1
+基地白旗2
+  rotate: true
+  xy: 551, 143
+  size: 41, 50
+  orig: 43, 50
+  offset: 1, 0
+  index: -1
+基地脚
+  rotate: true
+  xy: 419, 20
+  size: 136, 46
+  orig: 161, 116
+  offset: 16, 5
+  index: -1
+护罩
+  rotate: false
+  xy: 2, 2
+  size: 328, 283
+  orig: 329, 298
+  offset: 0, 14
+  index: -1
+烟雾
+  rotate: true
+  xy: 611, 42
+  size: 100, 98
+  orig: 100, 98
+  offset: 0, 0
+  index: -1
+蓝火
+  rotate: true
+  xy: 332, 158
+  size: 127, 137
+  orig: 133, 141
+  offset: 3, 1
+  index: -1

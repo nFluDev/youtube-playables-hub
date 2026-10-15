@@ -1,0 +1,111 @@
+
+se02.png
+size: 288,523
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 216, 81
+  size: 86, 69
+  orig: 86, 69
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 218, 169
+  size: 137, 65
+  orig: 137, 66
+  offset: 0, 1
+  index: -1
+3
+  rotate: true
+  xy: 174, 2
+  size: 77, 73
+  orig: 77, 74
+  offset: 0, 1
+  index: -1
+4
+  rotate: true
+  xy: 239, 367
+  size: 70, 31
+  orig: 70, 31
+  offset: 0, 0
+  index: -1
+头
+  rotate: false
+  xy: 2, 370
+  size: 164, 151
+  orig: 164, 151
+  offset: 0, 0
+  index: -1
+头2
+  rotate: false
+  xy: 2, 194
+  size: 140, 174
+  orig: 141, 174
+  offset: 0, 0
+  index: -1
+手1
+  rotate: false
+  xy: 239, 439
+  size: 47, 82
+  orig: 47, 82
+  offset: 0, 0
+  index: -1
+手1-1
+  rotate: true
+  xy: 144, 193
+  size: 125, 72
+  orig: 125, 72
+  offset: 0, 0
+  index: -1
+手2
+  rotate: false
+  xy: 145, 94
+  size: 69, 97
+  orig: 72, 99
+  offset: 2, 1
+  index: -1
+脚1
+  rotate: true
+  xy: 239, 332
+  size: 33, 34
+  orig: 35, 36
+  offset: 1, 1
+  index: -1
+脚2
+  rotate: true
+  xy: 239, 308
+  size: 22, 30
+  orig: 24, 32
+  offset: 1, 1
+  index: -1
+脚3
+  rotate: true
+  xy: 145, 68
+  size: 24, 27
+  orig: 27, 29
+  offset: 1, 1
+  index: -1
+脚4
+  rotate: false
+  xy: 144, 343
+  size: 22, 25
+  orig: 24, 27
+  offset: 1, 1
+  index: -1
+身体
+  rotate: true
+  xy: 2, 26
+  size: 165, 141
+  orig: 165, 141
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 168, 320
+  size: 201, 69
+  orig: 208, 73
+  offset: 3, 2
+  index: -1

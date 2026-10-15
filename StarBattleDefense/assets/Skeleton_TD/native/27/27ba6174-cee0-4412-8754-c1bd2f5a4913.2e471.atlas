@@ -1,0 +1,69 @@
+
+se13.png
+size: 248,46
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+red eye
+  rotate: false
+  xy: 164, 7
+  size: 33, 17
+  orig: 33, 17
+  offset: 0, 0
+  index: -1
+幽灵-手1
+  rotate: true
+  xy: 117, 2
+  size: 15, 31
+  orig: 15, 31
+  offset: 0, 0
+  index: -1
+幽灵-手2
+  rotate: false
+  xy: 226, 3
+  size: 20, 21
+  orig: 20, 21
+  offset: 0, 0
+  index: -1
+幽灵-枪
+  rotate: false
+  xy: 65, 3
+  size: 50, 41
+  orig: 50, 41
+  offset: 0, 0
+  index: -1
+幽灵-脚1
+  rotate: true
+  xy: 164, 26
+  size: 18, 40
+  orig: 18, 40
+  offset: 0, 0
+  index: -1
+幽灵-脚2
+  rotate: true
+  xy: 206, 26
+  size: 18, 37
+  orig: 18, 37
+  offset: 0, 0
+  index: -1
+幽灵-身体
+  rotate: true
+  xy: 117, 19
+  size: 25, 45
+  orig: 25, 45
+  offset: 0, 0
+  index: -1
+枪焰
+  rotate: true
+  xy: 199, 2
+  size: 22, 25
+  orig: 22, 25
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 2, 3
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,27 @@
+
+气矿.png
+size: 183,76
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+烟雾
+  rotate: true
+  xy: 144, 35
+  size: 39, 37
+  orig: 39, 37
+  offset: 0, 0
+  index: -1
+烟雾2
+  rotate: true
+  xy: 144, 23
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+身体
+  rotate: false
+  xy: 2, 2
+  size: 140, 72
+  orig: 143, 74
+  offset: 2, 1
+  index: -1

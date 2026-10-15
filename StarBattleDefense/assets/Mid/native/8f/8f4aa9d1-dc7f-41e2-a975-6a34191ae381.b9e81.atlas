@@ -1,0 +1,62 @@
+
+桶爆炸.png
+size: 593,269
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1dsdsda
+  rotate: true
+  xy: 434, 107
+  size: 160, 157
+  orig: 179, 179
+  offset: 13, 12
+  index: -1
+dj-闪光
+  rotate: false
+  xy: 2, 2
+  size: 265, 265
+  orig: 287, 282
+  offset: 10, 5
+  index: -1
+explode_areal
+  rotate: true
+  xy: 434, 3
+  size: 102, 96
+  orig: 104, 98
+  offset: 2, 1
+  index: -1
+smog2_0000
+  rotate: true
+  xy: 269, 16
+  size: 28, 26
+  orig: 34, 33
+  offset: 3, 3
+  index: -1
+打击3
+  rotate: false
+  xy: 269, 93
+  size: 163, 174
+  orig: 179, 179
+  offset: 11, 5
+  index: -1
+箱子碎片1
+  rotate: true
+  xy: 269, 46
+  size: 45, 31
+  orig: 45, 31
+  offset: 0, 0
+  index: -1
+箱子碎片2
+  rotate: false
+  xy: 532, 53
+  size: 58, 52
+  orig: 58, 52
+  offset: 0, 0
+  index: -1
+箱子碎片3
+  rotate: false
+  xy: 532, 3
+  size: 59, 48
+  orig: 59, 48
+  offset: 0, 0
+  index: -1

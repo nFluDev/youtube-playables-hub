@@ -1,0 +1,76 @@
+
+m009.png
+size: 131,268
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom1
+  rotate: true
+  xy: 46, 14
+  size: 25, 23
+  orig: 25, 23
+  offset: 0, 0
+  index: -1
+boom2
+  rotate: false
+  xy: 2, 2
+  size: 42, 37
+  orig: 42, 37
+  offset: 0, 0
+  index: -1
+boom3
+  rotate: true
+  xy: 2, 104
+  size: 74, 65
+  orig: 74, 65
+  offset: 0, 0
+  index: -1
+boom4
+  rotate: true
+  xy: 2, 180
+  size: 86, 74
+  orig: 86, 74
+  offset: 0, 0
+  index: -1
+boom5
+  rotate: true
+  xy: 69, 110
+  size: 68, 59
+  orig: 68, 60
+  offset: 0, 1
+  index: -1
+boom6
+  rotate: false
+  xy: 2, 41
+  size: 73, 61
+  orig: 73, 61
+  offset: 0, 0
+  index: -1
+翅膀
+  rotate: false
+  xy: 77, 64
+  size: 41, 44
+  orig: 41, 48
+  offset: 0, 0
+  index: -1
+身体1
+  rotate: true
+  xy: 77, 2
+  size: 60, 40
+  orig: 61, 45
+  offset: 1, 4
+  index: -1
+身体2
+  rotate: true
+  xy: 78, 210
+  size: 56, 51
+  orig: 57, 51
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 78, 183
+  size: 44, 25
+  orig: 46, 27
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,90 @@
+
+se07.png
+size: 662,530
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom1
+  rotate: true
+  xy: 538, 342
+  size: 50, 44
+  orig: 50, 45
+  offset: 0, 0
+  index: -1
+boom2
+  rotate: true
+  xy: 587, 150
+  size: 83, 73
+  orig: 84, 73
+  offset: 1, 0
+  index: -1
+boom3
+  rotate: true
+  xy: 432, 181
+  size: 147, 129
+  orig: 147, 129
+  offset: 0, 0
+  index: -1
+boom4
+  rotate: true
+  xy: 2, 2
+  size: 172, 148
+  orig: 172, 148
+  offset: 0, 0
+  index: -1
+boom5
+  rotate: true
+  xy: 538, 394
+  size: 134, 118
+  orig: 135, 119
+  offset: 0, 1
+  index: -1
+boom6
+  rotate: true
+  xy: 463, 33
+  size: 146, 122
+  orig: 146, 122
+  offset: 0, 0
+  index: -1
+手臂1
+  rotate: true
+  xy: 152, 9
+  size: 165, 309
+  orig: 168, 311
+  offset: 1, 1
+  index: -1
+手臂2
+  rotate: false
+  xy: 190, 180
+  size: 104, 348
+  orig: 107, 350
+  offset: 1, 1
+  index: -1
+打击
+  rotate: true
+  xy: 563, 235
+  size: 105, 81
+  orig: 107, 83
+  offset: 1, 1
+  index: -1
+腿
+  rotate: false
+  xy: 432, 330
+  size: 104, 198
+  orig: 104, 198
+  offset: 0, 0
+  index: -1
+身体
+  rotate: false
+  xy: 2, 176
+  size: 186, 352
+  orig: 186, 352
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 296, 215
+  size: 313, 134
+  orig: 319, 138
+  offset: 3, 2
+  index: -1

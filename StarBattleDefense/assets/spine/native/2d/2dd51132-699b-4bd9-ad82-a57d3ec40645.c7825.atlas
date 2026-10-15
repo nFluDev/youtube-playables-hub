@@ -1,0 +1,69 @@
+
+m005.png
+size: 201,521
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+red eye
+  rotate: false
+  xy: 142, 329
+  size: 36, 19
+  orig: 37, 19
+  offset: 0, 0
+  index: -1
+刀光
+  rotate: true
+  xy: 2, 435
+  size: 84, 196
+  orig: 99, 216
+  offset: 12, 15
+  index: -1
+手1
+  rotate: true
+  xy: 142, 350
+  size: 83, 57
+  orig: 83, 57
+  offset: 0, 0
+  index: -1
+手2
+  rotate: false
+  xy: 2, 208
+  size: 110, 99
+  orig: 110, 99
+  offset: 0, 0
+  index: -1
+腿1
+  rotate: false
+  xy: 114, 143
+  size: 76, 94
+  orig: 76, 94
+  offset: 0, 0
+  index: -1
+腿2
+  rotate: true
+  xy: 114, 239
+  size: 68, 81
+  orig: 68, 81
+  offset: 0, 0
+  index: -1
+身体1
+  rotate: false
+  xy: 88, 49
+  size: 93, 92
+  orig: 93, 92
+  offset: 0, 0
+  index: -1
+身体2
+  rotate: false
+  xy: 2, 309
+  size: 138, 124
+  orig: 139, 124
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 2, 2
+  size: 204, 84
+  orig: 210, 86
+  offset: 3, 1
+  index: -1

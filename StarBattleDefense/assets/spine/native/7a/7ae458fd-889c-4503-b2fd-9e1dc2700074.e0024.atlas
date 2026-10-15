@@ -1,0 +1,20 @@
+
+农民警告.png
+size: 48, 29
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+农民/感叹号
+  rotate: false
+  xy: 33, 3
+  size: 13, 24
+  orig: 13, 24
+  offset: 0, 0
+  index: -1
+农民/感叹号底
+  rotate: false
+  xy: 2, 2
+  size: 29, 25
+  orig: 29, 25
+  offset: 0, 0
+  index: -1

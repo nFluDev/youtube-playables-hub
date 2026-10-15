@@ -1,0 +1,62 @@
+
+大猩猩.png
+size: 240,266
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+red eye
+  rotate: true
+  xy: 220, 154
+  size: 33, 17
+  orig: 33, 17
+  offset: 0, 0
+  index: -1
+手1
+  rotate: true
+  xy: 187, 189
+  size: 75, 51
+  orig: 75, 51
+  offset: 0, 0
+  index: -1
+手2
+  rotate: true
+  xy: 129, 88
+  size: 99, 89
+  orig: 99, 89
+  offset: 0, 0
+  index: -1
+腿1
+  rotate: true
+  xy: 2, 6
+  size: 68, 85
+  orig: 68, 85
+  offset: 0, 0
+  index: -1
+腿2
+  rotate: false
+  xy: 89, 2
+  size: 61, 72
+  orig: 61, 72
+  offset: 0, 0
+  index: -1
+身体1
+  rotate: true
+  xy: 152, 2
+  size: 84, 83
+  orig: 84, 83
+  offset: 0, 0
+  index: -1
+身体2
+  rotate: false
+  xy: 2, 76
+  size: 125, 111
+  orig: 125, 111
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 2, 189
+  size: 183, 75
+  orig: 189, 77
+  offset: 3, 1
+  index: -1

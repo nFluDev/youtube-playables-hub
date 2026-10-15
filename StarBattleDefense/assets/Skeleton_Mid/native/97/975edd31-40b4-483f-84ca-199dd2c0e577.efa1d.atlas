@@ -1,0 +1,62 @@
+
+火焰喷射器.png
+size: 1396,1539
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 2, 361
+  size: 266, 1211
+  orig: 266, 1211
+  offset: 0, 0
+  index: -1
+2
+  rotate: true
+  xy: 2, 2
+  size: 266, 1211
+  orig: 266, 1211
+  offset: 0, 0
+  index: -1
+3
+  rotate: true
+  xy: 2, 898
+  size: 267, 1320
+  orig: 267, 1320
+  offset: 0, 0
+  index: -1
+4
+  rotate: true
+  xy: 2, 629
+  size: 267, 1320
+  orig: 267, 1320
+  offset: 0, 0
+  index: -1
+光球
+  rotate: false
+  xy: 1324, 1108
+  size: 59, 57
+  orig: 59, 57
+  offset: 0, 0
+  index: -1
+底色
+  rotate: true
+  xy: 2, 1167
+  size: 370, 1392
+  orig: 370, 1392
+  offset: 0, 0
+  index: -1
+气浪、
+  rotate: true
+  xy: 1215, 270
+  size: 357, 179
+  orig: 357, 182
+  offset: 0, 0
+  index: -1
+激光塔
+  rotate: true
+  xy: 1215, 146
+  size: 122, 178
+  orig: 122, 178
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,48 @@
+
+lvlup.png
+size: 743,500
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+光线1
+  rotate: false
+  xy: 589, 114
+  size: 11, 275
+  orig: 11, 280
+  offset: 0, 3
+  index: -1
+光线2
+  rotate: true
+  xy: 506, 391
+  size: 107, 106
+  orig: 116, 117
+  offset: 5, 5
+  index: -1
+光线3
+  rotate: true
+  xy: 506, 24
+  size: 77, 235
+  orig: 79, 239
+  offset: 1, 2
+  index: -1
+光线4
+  rotate: false
+  xy: 614, 169
+  size: 59, 329
+  orig: 60, 349
+  offset: 0, 10
+  index: -1
+旋风22
+  rotate: true
+  xy: 2, 2
+  size: 496, 502
+  orig: 722, 1682
+  offset: 119, 602
+  index: -1
+等级提升
+  rotate: true
+  xy: 506, 103
+  size: 286, 81
+  orig: 300, 100
+  offset: 7, 10
+  index: -1

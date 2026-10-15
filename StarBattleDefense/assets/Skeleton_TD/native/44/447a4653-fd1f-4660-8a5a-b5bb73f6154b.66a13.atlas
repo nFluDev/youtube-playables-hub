@@ -1,0 +1,62 @@
+
+se15.png
+size: 147,298
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+机甲-大腿1
+  rotate: false
+  xy: 2, 204
+  size: 50, 49
+  orig: 50, 49
+  offset: 0, 0
+  index: -1
+机甲-大腿2
+  rotate: true
+  xy: 92, 255
+  size: 41, 44
+  orig: 41, 44
+  offset: 0, 0
+  index: -1
+机甲-小腿2
+  rotate: true
+  xy: 2, 116
+  size: 69, 72
+  orig: 69, 72
+  offset: 0, 0
+  index: -1
+机甲-肩膀1
+  rotate: true
+  xy: 76, 113
+  size: 72, 69
+  orig: 72, 69
+  offset: 0, 0
+  index: -1
+机甲-肩膀2
+  rotate: false
+  xy: 54, 187
+  size: 88, 66
+  orig: 88, 66
+  offset: 0, 0
+  index: -1
+机甲-身体
+  rotate: false
+  xy: 2, 2
+  size: 126, 109
+  orig: 126, 109
+  offset: 0, 0
+  index: -1
+枪焰
+  rotate: true
+  xy: 2, 274
+  size: 22, 25
+  orig: 22, 25
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 29, 255
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1

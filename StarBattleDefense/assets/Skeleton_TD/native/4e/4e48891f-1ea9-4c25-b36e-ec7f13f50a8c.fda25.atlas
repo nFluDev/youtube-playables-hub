@@ -1,0 +1,55 @@
+
+se18.png
+size: 208,183
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+三角光
+  rotate: false
+  xy: 124, 2
+  size: 58, 55
+  orig: 59, 56
+  offset: 1, 1
+  index: -1
+本体
+  rotate: true
+  xy: 2, 19
+  size: 73, 120
+  orig: 73, 120
+  offset: 0, 0
+  index: -1
+电流1
+  rotate: true
+  xy: 166, 59
+  size: 50, 38
+  orig: 52, 40
+  offset: 1, 1
+  index: -1
+电流2
+  rotate: true
+  xy: 166, 111
+  size: 70, 34
+  orig: 72, 36
+  offset: 1, 1
+  index: -1
+角R
+  rotate: true
+  xy: 124, 59
+  size: 33, 35
+  orig: 33, 35
+  offset: 0, 0
+  index: -1
+角up
+  rotate: false
+  xy: 184, 12
+  size: 22, 45
+  orig: 23, 45
+  offset: 1, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 2, 94
+  size: 162, 87
+  orig: 166, 90
+  offset: 2, 2
+  index: -1

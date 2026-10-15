@@ -1,0 +1,34 @@
+
+se14.png
+size: 315,110
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+yy
+  rotate: false
+  xy: 229, 2
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1
+攻城坦克-body
+  rotate: false
+  xy: 2, 8
+  size: 142, 100
+  orig: 142, 100
+  offset: 0, 0
+  index: -1
+攻城坦克-炮口
+  rotate: false
+  xy: 229, 45
+  size: 84, 63
+  orig: 86, 63
+  offset: 2, 0
+  index: -1
+烟雾ww
+  rotate: true
+  xy: 146, 21
+  size: 87, 81
+  orig: 87, 81
+  offset: 0, 0
+  index: -1

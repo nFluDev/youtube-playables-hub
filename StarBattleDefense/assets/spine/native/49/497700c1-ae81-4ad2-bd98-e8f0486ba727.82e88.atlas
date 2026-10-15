@@ -1,0 +1,83 @@
+
+电圈.png
+size: 1108,249
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+小电流1
+  rotate: true
+  xy: 1037, 152
+  size: 95, 63
+  orig: 95, 63
+  offset: 0, 0
+  index: -1
+小电流2
+  rotate: false
+  xy: 908, 22
+  size: 126, 80
+  orig: 126, 80
+  offset: 0, 0
+  index: -1
+小电流3
+  rotate: true
+  xy: 974, 115
+  size: 132, 61
+  orig: 132, 61
+  offset: 0, 0
+  index: -1
+小电流4
+  rotate: false
+  xy: 706, 17
+  size: 140, 68
+  orig: 140, 68
+  offset: 0, 0
+  index: -1
+小电流5
+  rotate: true
+  xy: 848, 6
+  size: 79, 53
+  orig: 79, 53
+  offset: 0, 0
+  index: -1
+小电流6
+  rotate: false
+  xy: 504, 13
+  size: 136, 66
+  orig: 136, 66
+  offset: 0, 0
+  index: -1
+小电流7
+  rotate: true
+  xy: 1036, 13
+  size: 100, 70
+  orig: 100, 70
+  offset: 0, 0
+  index: -1
+小电流8
+  rotate: true
+  xy: 908, 104
+  size: 143, 64
+  orig: 143, 64
+  offset: 0, 0
+  index: -1
+电光
+  rotate: false
+  xy: 2, 2
+  size: 500, 245
+  orig: 500, 245
+  offset: 0, 0
+  index: -1
+电圈1
+  rotate: false
+  xy: 504, 81
+  size: 200, 166
+  orig: 200, 166
+  offset: 0, 0
+  index: -1
+电圈2
+  rotate: false
+  xy: 706, 87
+  size: 200, 160
+  orig: 200, 160
+  offset: 0, 0
+  index: -1

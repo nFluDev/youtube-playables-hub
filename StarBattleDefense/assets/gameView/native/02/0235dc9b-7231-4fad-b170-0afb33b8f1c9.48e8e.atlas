@@ -1,0 +1,55 @@
+
+警告横幅.png
+size: 598, 85
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+警告横幅-Boss来袭
+  rotate: false
+  xy: 2, 4
+  size: 168, 46
+  orig: 173, 50
+  offset: 2, 2
+  index: -1
+警告横幅-坚守阵地
+  rotate: false
+  xy: 372, 18
+  size: 111, 32
+  orig: 116, 36
+  offset: 2, 2
+  index: -1
+警告横幅-感叹号
+  rotate: false
+  xy: 332, 12
+  size: 38, 38
+  orig: 42, 42
+  offset: 2, 2
+  index: -1
+警告横幅-横线
+  rotate: false
+  xy: 372, 2
+  size: 149, 14
+  orig: 153, 18
+  offset: 2, 2
+  index: -1
+警告横幅-歼灭敌人
+  rotate: false
+  xy: 485, 18
+  size: 111, 32
+  orig: 116, 36
+  offset: 2, 2
+  index: -1
+警告横幅-滚动条
+  rotate: false
+  xy: 2, 52
+  size: 569, 31
+  orig: 572, 33
+  offset: 1, 1
+  index: -1
+警告横幅-虫巢来袭
+  rotate: false
+  xy: 172, 4
+  size: 158, 46
+  orig: 163, 50
+  offset: 2, 2
+  index: -1

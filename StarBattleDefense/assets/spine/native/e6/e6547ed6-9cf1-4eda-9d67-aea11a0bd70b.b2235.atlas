@@ -1,0 +1,41 @@
+
+电环.png
+size: 391,77
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 2, 2
+  size: 37, 94
+  orig: 53, 108
+  offset: 6, 8
+  index: -1
+2
+  rotate: true
+  xy: 98, 9
+  size: 30, 88
+  orig: 49, 107
+  offset: 6, 6
+  index: -1
+body
+  rotate: true
+  xy: 285, 18
+  size: 57, 104
+  orig: 59, 105
+  offset: 1, 1
+  index: -1
+电圈
+  rotate: false
+  xy: 188, 19
+  size: 49, 20
+  orig: 57, 122
+  offset: 3, 53
+  index: -1
+闪电 2
+  rotate: true
+  xy: 2, 41
+  size: 34, 281
+  orig: 40, 334
+  offset: 1, 50
+  index: -1

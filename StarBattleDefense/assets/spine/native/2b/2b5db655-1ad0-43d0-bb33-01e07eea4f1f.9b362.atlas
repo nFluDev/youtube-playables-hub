@@ -1,0 +1,48 @@
+
+boom.png
+size: 166,243
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+爆炸1
+  rotate: false
+  xy: 88, 168
+  size: 76, 73
+  orig: 77, 73
+  offset: 0, 0
+  index: -1
+爆炸2
+  rotate: false
+  xy: 2, 169
+  size: 84, 72
+  orig: 86, 73
+  offset: 1, 0
+  index: -1
+爆炸3
+  rotate: true
+  xy: 86, 82
+  size: 84, 74
+  orig: 85, 76
+  offset: 0, 1
+  index: -1
+爆炸4
+  rotate: true
+  xy: 2, 8
+  size: 85, 73
+  orig: 86, 74
+  offset: 1, 0
+  index: -1
+爆炸5
+  rotate: false
+  xy: 2, 95
+  size: 82, 72
+  orig: 82, 74
+  offset: 0, 1
+  index: -1
+爆炸6
+  rotate: false
+  xy: 77, 2
+  size: 87, 78
+  orig: 88, 79
+  offset: 1, 1
+  index: -1

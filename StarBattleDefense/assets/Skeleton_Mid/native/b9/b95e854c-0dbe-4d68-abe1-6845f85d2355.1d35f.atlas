@@ -1,0 +1,27 @@
+
+地刺陷阱.png
+size: 288,232
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+剑光1
+  rotate: false
+  xy: 2, 108
+  size: 277, 121
+  orig: 277, 122
+  offset: 0, 1
+  index: -1
+地刺1 拷贝
+  rotate: false
+  xy: 2, 2
+  size: 284, 42
+  orig: 288, 42
+  offset: 2, 0
+  index: -1
+地刺2 拷贝
+  rotate: false
+  xy: 2, 46
+  size: 272, 60
+  orig: 272, 60
+  offset: 0, 0
+  index: -1

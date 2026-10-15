@@ -1,0 +1,48 @@
+
+火箭塔.png
+size: 271,262
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+火箭塔-body
+  rotate: false
+  xy: 159, 176
+  size: 110, 84
+  orig: 110, 84
+  offset: 0, 0
+  index: -1
+火箭塔-头1
+  rotate: true
+  xy: 88, 3
+  size: 95, 79
+  orig: 95, 79
+  offset: 0, 0
+  index: -1
+火箭塔-头2
+  rotate: true
+  xy: 2, 2
+  size: 96, 84
+  orig: 96, 84
+  offset: 0, 0
+  index: -1
+火箭塔-头3
+  rotate: false
+  xy: 169, 16
+  size: 94, 82
+  orig: 94, 82
+  offset: 0, 0
+  index: -1
+烟雾ww
+  rotate: false
+  xy: 2, 116
+  size: 155, 144
+  orig: 155, 144
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 159, 100
+  size: 109, 74
+  orig: 113, 77
+  offset: 2, 2
+  index: -1

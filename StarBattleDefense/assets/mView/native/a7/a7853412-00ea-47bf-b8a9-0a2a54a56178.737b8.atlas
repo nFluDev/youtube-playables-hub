@@ -1,0 +1,69 @@
+
+坦克.png
+size: 349, 73
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+坦克yy
+  rotate: false
+  xy: 99, 5
+  size: 114, 66
+  orig: 116, 68
+  offset: 1, 1
+  index: -1
+坦克头1
+  rotate: false
+  xy: 215, 23
+  size: 56, 48
+  orig: 56, 48
+  offset: 0, 0
+  index: -1
+坦克头4
+  rotate: false
+  xy: 273, 28
+  size: 56, 43
+  orig: 58, 43
+  offset: 2, 0
+  index: -1
+坦克手L
+  rotate: true
+  xy: 273, 3
+  size: 23, 32
+  orig: 23, 32
+  offset: 0, 0
+  index: -1
+坦克手R
+  rotate: true
+  xy: 331, 29
+  size: 22, 13
+  orig: 22, 13
+  offset: 0, 0
+  index: -1
+坦克爪子L1
+  rotate: false
+  xy: 307, 3
+  size: 25, 23
+  orig: 25, 23
+  offset: 0, 0
+  index: -1
+坦克爪子L2
+  rotate: false
+  xy: 215, 2
+  size: 31, 19
+  orig: 31, 19
+  offset: 0, 0
+  index: -1
+坦克爪子R
+  rotate: true
+  xy: 331, 53
+  size: 18, 16
+  orig: 18, 16
+  offset: 0, 0
+  index: -1
+坦克身体
+  rotate: false
+  xy: 2, 3
+  size: 95, 68
+  orig: 95, 68
+  offset: 0, 0
+  index: -1

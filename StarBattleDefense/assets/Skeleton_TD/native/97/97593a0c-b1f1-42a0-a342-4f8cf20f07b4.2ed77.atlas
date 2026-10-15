@@ -1,0 +1,90 @@
+
+se09.png
+size: 105,150
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+L脚1
+  rotate: false
+  xy: 47, 109
+  size: 17, 39
+  orig: 17, 40
+  offset: 0, 0
+  index: -1
+L脚2
+  rotate: false
+  xy: 68, 6
+  size: 18, 37
+  orig: 29, 38
+  offset: 1, 0
+  index: -1
+枪焰
+  rotate: true
+  xy: 47, 85
+  size: 22, 25
+  orig: 22, 25
+  offset: 0, 0
+  index: -1
+狙击手-L手
+  rotate: true
+  xy: 74, 90
+  size: 18, 26
+  orig: 19, 26
+  offset: 1, 0
+  index: -1
+狙击手-R手
+  rotate: false
+  xy: 88, 13
+  size: 15, 30
+  orig: 17, 30
+  offset: 2, 0
+  index: -1
+狙击手-R脚
+  rotate: true
+  xy: 2, 2
+  size: 19, 37
+  orig: 19, 37
+  offset: 0, 0
+  index: -1
+狙击手-头
+  rotate: true
+  xy: 66, 110
+  size: 38, 34
+  orig: 38, 34
+  offset: 0, 0
+  index: -1
+狙击手-头x
+  rotate: true
+  xy: 65, 45
+  size: 38, 34
+  orig: 38, 34
+  offset: 0, 0
+  index: -1
+狙击手-枪
+  rotate: true
+  xy: 2, 23
+  size: 60, 33
+  orig: 60, 33
+  offset: 0, 0
+  index: -1
+狙击手-身体
+  rotate: false
+  xy: 41, 2
+  size: 25, 31
+  orig: 25, 33
+  offset: 0, 0
+  index: -1
+狙击手-马尾
+  rotate: false
+  xy: 37, 35
+  size: 26, 48
+  orig: 26, 48
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 2, 85
+  size: 63, 43
+  orig: 63, 43
+  offset: 0, 0
+  index: -1

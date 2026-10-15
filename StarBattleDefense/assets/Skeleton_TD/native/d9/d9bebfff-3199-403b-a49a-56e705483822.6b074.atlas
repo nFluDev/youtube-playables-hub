@@ -1,0 +1,83 @@
+
+工程师动画.png
+size: 782,130
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+frame_0
+  rotate: false
+  xy: 2, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_1
+  rotate: false
+  xy: 80, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_2
+  rotate: false
+  xy: 158, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_3
+  rotate: false
+  xy: 236, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_4
+  rotate: false
+  xy: 314, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_5
+  rotate: false
+  xy: 392, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_6
+  rotate: false
+  xy: 470, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_7
+  rotate: false
+  xy: 548, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_8
+  rotate: false
+  xy: 626, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_9
+  rotate: false
+  xy: 704, 2
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1
+frame_10
+  rotate: false
+  xy: 2, 66
+  size: 76, 62
+  orig: 76, 62
+  offset: 0, 0
+  index: -1

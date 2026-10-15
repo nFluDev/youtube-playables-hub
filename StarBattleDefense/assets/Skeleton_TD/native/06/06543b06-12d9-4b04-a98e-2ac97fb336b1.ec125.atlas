@@ -1,0 +1,104 @@
+
+雷车.png
+size: 582,142
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+frame_0
+  rotate: false
+  xy: 2, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_1
+  rotate: false
+  xy: 60, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_2
+  rotate: false
+  xy: 118, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_3
+  rotate: false
+  xy: 176, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_4
+  rotate: false
+  xy: 234, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_5
+  rotate: false
+  xy: 292, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_6
+  rotate: false
+  xy: 350, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_7
+  rotate: false
+  xy: 408, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_8
+  rotate: false
+  xy: 466, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_9
+  rotate: false
+  xy: 524, 2
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_10
+  rotate: false
+  xy: 2, 72
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_11
+  rotate: false
+  xy: 60, 72
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_12
+  rotate: false
+  xy: 118, 72
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1
+frame_13
+  rotate: false
+  xy: 176, 72
+  size: 56, 68
+  orig: 56, 68
+  offset: 0, 0
+  index: -1

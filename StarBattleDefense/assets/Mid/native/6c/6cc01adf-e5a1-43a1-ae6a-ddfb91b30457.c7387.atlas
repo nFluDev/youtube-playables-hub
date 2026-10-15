@@ -1,0 +1,160 @@
+
+主角.png
+size: 410,1027
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+中路机枪兵-专属枪
+  rotate: true
+  xy: 2, 924
+  size: 101, 386
+  orig: 101, 386
+  offset: 0, 0
+  index: -1
+中路机枪兵-手臂
+  rotate: true
+  xy: 228, 365
+  size: 118, 176
+  orig: 118, 176
+  offset: 0, 0
+  index: -1
+中路机枪兵-枪
+  rotate: true
+  xy: 2, 815
+  size: 107, 360
+  orig: 107, 360
+  offset: 0, 0
+  index: -1
+中路机枪兵-肩胛2
+  rotate: false
+  xy: 310, 234
+  size: 97, 129
+  orig: 97, 129
+  offset: 0, 0
+  index: -1
+中路机枪兵-腿1
+  rotate: true
+  xy: 121, 3
+  size: 116, 135
+  orig: 116, 135
+  offset: 0, 0
+  index: -1
+中路机枪兵-腿2
+  rotate: false
+  xy: 160, 121
+  size: 99, 147
+  orig: 99, 147
+  offset: 0, 0
+  index: -1
+中路机枪兵-身体
+  rotate: true
+  xy: 2, 576
+  size: 237, 292
+  orig: 237, 292
+  offset: 0, 0
+  index: -1
+中路机枪兵-阴影
+  rotate: true
+  xy: 296, 499
+  size: 284, 112
+  orig: 292, 120
+  offset: 4, 4
+  index: -1
+开火模板-主体1
+  rotate: false
+  xy: 189, 380
+  size: 32, 57
+  orig: 33, 59
+  offset: 0, 1
+  index: -1
+开火模板-主体2
+  rotate: false
+  xy: 189, 270
+  size: 22, 108
+  orig: 23, 110
+  offset: 0, 1
+  index: -1
+开火模板-打击
+  rotate: true
+  xy: 364, 785
+  size: 74, 39
+  orig: 75, 40
+  offset: 0, 1
+  index: -1
+开火模板-粒子
+  rotate: true
+  xy: 390, 1013
+  size: 12, 14
+  orig: 13, 16
+  offset: 0, 1
+  index: -1
+攻城坦克-body
+  rotate: false
+  xy: 261, 132
+  size: 142, 100
+  orig: 142, 100
+  offset: 0, 0
+  index: -1
+烟雾圈
+  rotate: false
+  xy: 2, 2
+  size: 117, 117
+  orig: 135, 135
+  offset: 10, 9
+  index: -1
+竖状坦克-炮筒上
+  rotate: false
+  xy: 332, 40
+  size: 54, 90
+  orig: 54, 90
+  offset: 0, 0
+  index: -1
+诺娃-头
+  rotate: false
+  xy: 2, 121
+  size: 156, 154
+  orig: 156, 154
+  offset: 0, 0
+  index: -1
+诺娃-手臂
+  rotate: false
+  xy: 228, 485
+  size: 65, 89
+  orig: 65, 89
+  offset: 0, 0
+  index: -1
+诺娃-腿1
+  rotate: false
+  xy: 258, 4
+  size: 72, 115
+  orig: 72, 115
+  offset: 0, 0
+  index: -1
+诺娃-腿2
+  rotate: false
+  xy: 213, 273
+  size: 95, 90
+  orig: 95, 90
+  offset: 0, 0
+  index: -1
+诺娃-身体
+  rotate: true
+  xy: 2, 277
+  size: 160, 185
+  orig: 160, 185
+  offset: 0, 0
+  index: -1
+诺娃-马尾
+  rotate: true
+  xy: 2, 439
+  size: 135, 224
+  orig: 135, 224
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 364, 861
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1

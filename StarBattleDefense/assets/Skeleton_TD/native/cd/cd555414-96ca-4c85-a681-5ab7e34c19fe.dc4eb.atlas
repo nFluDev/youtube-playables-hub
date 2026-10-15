@@ -1,0 +1,27 @@
+
+m007.png
+size: 81,183
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+翅膀
+  rotate: true
+  xy: 2, 90
+  size: 58, 73
+  orig: 58, 73
+  offset: 0, 0
+  index: -1
+身体
+  rotate: true
+  xy: 2, 2
+  size: 86, 77
+  orig: 86, 77
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 2, 150
+  size: 60, 31
+  orig: 62, 33
+  offset: 1, 1
+  index: -1

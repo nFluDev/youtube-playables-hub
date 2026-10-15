@@ -1,0 +1,27 @@
+
+士兵.png
+size: 87, 37
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+士兵yy
+  rotate: true
+  xy: 45, 2
+  size: 33, 24
+  orig: 35, 24
+  offset: 1, 0
+  index: -1
+士兵腿L
+  rotate: false
+  xy: 71, 12
+  size: 14, 23
+  orig: 14, 23
+  offset: 0, 0
+  index: -1
+士兵身体
+  rotate: false
+  xy: 2, 4
+  size: 41, 31
+  orig: 41, 32
+  offset: 0, 1
+  index: -1

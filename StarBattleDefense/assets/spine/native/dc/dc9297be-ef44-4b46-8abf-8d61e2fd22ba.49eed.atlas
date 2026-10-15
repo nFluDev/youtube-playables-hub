@@ -1,0 +1,41 @@
+
+电流.png
+size: 85,78
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+电流1-2
+  rotate: true
+  xy: 21, 2
+  size: 74, 15
+  orig: 74, 15
+  offset: 0, 0
+  index: -1
+电流2-2
+  rotate: true
+  xy: 38, 2
+  size: 74, 15
+  orig: 74, 15
+  offset: 0, 0
+  index: -1
+电流3-2
+  rotate: true
+  xy: 55, 3
+  size: 73, 13
+  orig: 73, 16
+  offset: 0, 2
+  index: -1
+电流4-2
+  rotate: true
+  xy: 2, 4
+  size: 72, 17
+  orig: 72, 19
+  offset: 0, 0
+  index: -1
+电流5-2
+  rotate: true
+  xy: 70, 4
+  size: 72, 13
+  orig: 72, 14
+  offset: 0, 0
+  index: -1

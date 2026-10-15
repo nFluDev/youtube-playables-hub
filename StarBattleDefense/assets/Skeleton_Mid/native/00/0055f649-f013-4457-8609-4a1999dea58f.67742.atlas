@@ -1,0 +1,167 @@
+
+小狗.png
+size: 94,415
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 2, 2
+  size: 18, 14
+  orig: 18, 14
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 2, 91
+  size: 50, 35
+  orig: 50, 35
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 2, 213
+  size: 57, 35
+  orig: 57, 35
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 2, 283
+  size: 75, 41
+  orig: 75, 41
+  offset: 0, 0
+  index: -1
+5
+  rotate: false
+  xy: 2, 326
+  size: 81, 43
+  orig: 81, 43
+  offset: 0, 0
+  index: -1
+6
+  rotate: false
+  xy: 2, 371
+  size: 85, 42
+  orig: 85, 42
+  offset: 0, 0
+  index: -1
+小狗c50-body
+  rotate: false
+  xy: 2, 171
+  size: 56, 40
+  orig: 81, 65
+  offset: 25, 18
+  index: -1
+小狗c50-hand1
+  rotate: false
+  xy: 61, 217
+  size: 29, 15
+  orig: 29, 15
+  offset: 0, 0
+  index: -1
+小狗c50-hand3
+  rotate: false
+  xy: 79, 281
+  size: 11, 21
+  orig: 11, 21
+  offset: 0, 0
+  index: -1
+小狗c50-leg
+  rotate: true
+  xy: 65, 255
+  size: 24, 27
+  orig: 24, 28
+  offset: 0, 1
+  index: -1
+小狗z50-body
+  rotate: false
+  xy: 2, 128
+  size: 54, 41
+  orig: 54, 41
+  offset: 0, 0
+  index: -1
+小狗z50-leg
+  rotate: false
+  xy: 65, 234
+  size: 26, 19
+  orig: 26, 19
+  offset: 0, 0
+  index: -1
+尾巴
+  rotate: true
+  xy: 60, 159
+  size: 39, 32
+  orig: 39, 32
+  offset: 0, 0
+  index: -1
+爆炸1
+  rotate: false
+  xy: 43, 14
+  size: 35, 33
+  orig: 35, 33
+  offset: 0, 0
+  index: -1
+爆炸2
+  rotate: false
+  xy: 44, 49
+  size: 39, 33
+  orig: 39, 33
+  offset: 0, 0
+  index: -1
+爆炸3
+  rotate: true
+  xy: 58, 119
+  size: 38, 34
+  orig: 38, 34
+  offset: 0, 0
+  index: -1
+爆炸4
+  rotate: false
+  xy: 2, 18
+  size: 39, 33
+  orig: 39, 33
+  offset: 0, 0
+  index: -1
+爆炸5
+  rotate: false
+  xy: 54, 84
+  size: 37, 33
+  orig: 37, 33
+  offset: 0, 0
+  index: -1
+爆炸6
+  rotate: false
+  xy: 2, 53
+  size: 40, 36
+  orig: 40, 36
+  offset: 0, 0
+  index: -1
+腿
+  rotate: false
+  xy: 79, 304
+  size: 13, 20
+  orig: 13, 20
+  offset: 0, 0
+  index: -1
+腿2
+  rotate: false
+  xy: 80, 33
+  size: 9, 14
+  orig: 9, 14
+  offset: 0, 0
+  index: -1
+腿3
+  rotate: false
+  xy: 61, 200
+  size: 21, 15
+  orig: 21, 15
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: false
+  xy: 2, 250
+  size: 61, 31
+  orig: 63, 33
+  offset: 1, 1
+  index: -1

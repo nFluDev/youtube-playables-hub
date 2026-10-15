@@ -1,0 +1,20 @@
+
+数字门.png
+size: 388,388
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+door
+  rotate: true
+  xy: 227, 148
+  size: 236, 157
+  orig: 237, 157
+  offset: 0, 0
+  index: -1
+冲击波
+  rotate: false
+  xy: 2, 160
+  size: 223, 224
+  orig: 225, 225
+  offset: 1, 0
+  index: -1

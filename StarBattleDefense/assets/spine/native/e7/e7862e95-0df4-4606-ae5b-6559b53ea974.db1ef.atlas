@@ -1,0 +1,104 @@
+
+闪电.png
+size: 256,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+小电流1
+  rotate: false
+  xy: 141, 29
+  size: 87, 41
+  orig: 95, 63
+  offset: 4, 12
+  index: -1
+小电流2
+  rotate: false
+  xy: 141, 72
+  size: 102, 49
+  orig: 126, 80
+  offset: 12, 15
+  index: -1
+小电流3
+  rotate: true
+  xy: 215, 461
+  size: 117, 39
+  orig: 132, 61
+  offset: 5, 11
+  index: -1
+小电流4
+  rotate: false
+  xy: 2, 2
+  size: 123, 46
+  orig: 140, 68
+  offset: 6, 10
+  index: -1
+小电流5
+  rotate: true
+  xy: 209, 178
+  size: 76, 37
+  orig: 79, 53
+  offset: 3, 8
+  index: -1
+小电流6
+  rotate: true
+  xy: 209, 256
+  size: 120, 45
+  orig: 136, 66
+  offset: 6, 12
+  index: -1
+小电流7
+  rotate: false
+  xy: 134, 123
+  size: 91, 51
+  orig: 100, 70
+  offset: 5, 13
+  index: -1
+小电流8
+  rotate: false
+  xy: 2, 50
+  size: 137, 45
+  orig: 143, 64
+  offset: 6, 10
+  index: -1
+电光
+  rotate: true
+  xy: 2, 580
+  size: 442, 215
+  orig: 500, 245
+  offset: 29, 15
+  index: -1
+电圈1
+  rotate: true
+  xy: 47, 378
+  size: 200, 166
+  orig: 200, 166
+  offset: 0, 0
+  index: -1
+电圈2
+  rotate: true
+  xy: 47, 176
+  size: 200, 160
+  orig: 200, 160
+  offset: 0, 0
+  index: -1
+闪电 2
+  rotate: false
+  xy: 219, 635
+  size: 34, 387
+  orig: 48, 398
+  offset: 8, 5
+  index: -1
+闪电1
+  rotate: false
+  xy: 2, 198
+  size: 43, 380
+  orig: 57, 395
+  offset: 5, 6
+  index: -1
+闪电3
+  rotate: false
+  xy: 2, 97
+  size: 130, 77
+  orig: 136, 83
+  offset: 3, 3
+  index: -1

@@ -1,0 +1,55 @@
+
+自动炮台.png
+size: 321,149
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+中路机枪塔-body
+  rotate: true
+  xy: 219, 55
+  size: 92, 87
+  orig: 92, 87
+  offset: 0, 0
+  index: -1
+中路机枪塔-fire
+  rotate: false
+  xy: 132, 45
+  size: 85, 102
+  orig: 85, 102
+  offset: 0, 0
+  index: -1
+中路机枪塔-fires
+  rotate: false
+  xy: 266, 6
+  size: 30, 47
+  orig: 30, 47
+  offset: 0, 0
+  index: -1
+开火模板-主体1
+  rotate: false
+  xy: 73, 44
+  size: 57, 103
+  orig: 58, 106
+  offset: 0, 1
+  index: -1
+开火模板-主体2
+  rotate: true
+  xy: 73, 2
+  size: 40, 191
+  orig: 41, 195
+  offset: 0, 2
+  index: -1
+开火模板-打击
+  rotate: true
+  xy: 2, 15
+  size: 132, 69
+  orig: 134, 71
+  offset: 1, 1
+  index: -1
+开火模板-粒子
+  rotate: false
+  xy: 298, 29
+  size: 21, 24
+  orig: 22, 28
+  offset: 0, 2
+  index: -1

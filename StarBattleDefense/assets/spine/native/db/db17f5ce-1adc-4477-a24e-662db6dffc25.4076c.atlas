@@ -1,0 +1,41 @@
+
+m006.png
+size: 115,146
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+土堆
+  rotate: false
+  xy: 2, 105
+  size: 97, 39
+  orig: 97, 39
+  offset: 0, 0
+  index: -1
+手
+  rotate: true
+  xy: 2, 4
+  size: 50, 64
+  orig: 50, 64
+  offset: 0, 0
+  index: -1
+烟雾
+  rotate: false
+  xy: 68, 2
+  size: 43, 39
+  orig: 43, 39
+  offset: 0, 0
+  index: -1
+身体
+  rotate: false
+  xy: 2, 56
+  size: 78, 47
+  orig: 78, 47
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 82, 43
+  size: 60, 31
+  orig: 62, 33
+  offset: 1, 1
+  index: -1

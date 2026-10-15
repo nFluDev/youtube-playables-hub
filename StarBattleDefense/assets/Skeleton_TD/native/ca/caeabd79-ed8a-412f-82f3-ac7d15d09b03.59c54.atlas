@@ -1,0 +1,76 @@
+
+se03.png
+size: 235,543
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom1
+  rotate: false
+  xy: 176, 408
+  size: 50, 44
+  orig: 50, 45
+  offset: 0, 0
+  index: -1
+boom2
+  rotate: false
+  xy: 150, 107
+  size: 83, 73
+  orig: 84, 73
+  offset: 1, 0
+  index: -1
+boom3
+  rotate: false
+  xy: 2, 262
+  size: 147, 129
+  orig: 147, 129
+  offset: 0, 0
+  index: -1
+boom4
+  rotate: false
+  xy: 2, 393
+  size: 172, 148
+  orig: 172, 148
+  offset: 0, 0
+  index: -1
+boom5
+  rotate: true
+  xy: 2, 2
+  size: 134, 118
+  orig: 135, 119
+  offset: 0, 1
+  index: -1
+boom6
+  rotate: false
+  xy: 2, 138
+  size: 146, 122
+  orig: 146, 122
+  offset: 0, 0
+  index: -1
+翅膀
+  rotate: false
+  xy: 151, 182
+  size: 81, 88
+  orig: 81, 96
+  offset: 0, 0
+  index: -1
+身体1
+  rotate: true
+  xy: 151, 272
+  size: 119, 79
+  orig: 122, 90
+  offset: 2, 9
+  index: -1
+身体2
+  rotate: false
+  xy: 122, 6
+  size: 111, 99
+  orig: 113, 101
+  offset: 1, 1
+  index: -1
+阴影
+  rotate: true
+  xy: 176, 454
+  size: 87, 51
+  orig: 91, 53
+  offset: 1, 1
+  index: -1

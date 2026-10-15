@@ -1,0 +1,69 @@
+
+爆炸.png
+size: 942,294
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 2, 2
+  size: 336, 290
+  orig: 350, 350
+  offset: 10, 38
+  index: -1
+1dsdsda
+  rotate: true
+  xy: 783, 132
+  size: 160, 157
+  orig: 179, 179
+  offset: 13, 12
+  index: -1
+bullet1
+  rotate: true
+  xy: 887, 55
+  size: 33, 32
+  orig: 33, 32
+  offset: 0, 0
+  index: -1
+bullet2
+  rotate: false
+  xy: 887, 90
+  size: 37, 40
+  orig: 37, 40
+  offset: 0, 0
+  index: -1
+dj-闪光
+  rotate: false
+  xy: 340, 27
+  size: 265, 265
+  orig: 287, 282
+  offset: 10, 5
+  index: -1
+explode_areal
+  rotate: false
+  xy: 783, 34
+  size: 102, 96
+  orig: 104, 98
+  offset: 2, 1
+  index: -1
+particle
+  rotate: false
+  xy: 917, 47
+  size: 6, 6
+  orig: 6, 6
+  offset: 0, 0
+  index: -1
+smog2_0000
+  rotate: false
+  xy: 887, 27
+  size: 28, 26
+  orig: 34, 33
+  offset: 3, 3
+  index: -1
+打击3
+  rotate: true
+  xy: 607, 129
+  size: 163, 174
+  orig: 179, 179
+  offset: 11, 5
+  index: -1

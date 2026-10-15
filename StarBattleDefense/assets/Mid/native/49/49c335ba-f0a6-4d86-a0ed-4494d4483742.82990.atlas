@@ -1,0 +1,48 @@
+
+打击.png
+size: 1340,251
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+火焰弹_爆炸_002
+  rotate: true
+  xy: 993, 43
+  size: 206, 195
+  orig: 300, 300
+  offset: 49, 63
+  index: -1
+火焰弹_爆炸_003
+  rotate: true
+  xy: 525, 2
+  size: 247, 233
+  orig: 300, 300
+  offset: 26, 48
+  index: -1
+火焰弹_爆炸_004
+  rotate: false
+  xy: 2, 4
+  size: 260, 245
+  orig: 300, 300
+  offset: 19, 44
+  index: -1
+火焰弹_爆炸_005
+  rotate: false
+  xy: 264, 5
+  size: 259, 244
+  orig: 300, 300
+  offset: 20, 44
+  index: -1
+火焰弹_爆炸_006
+  rotate: true
+  xy: 760, 7
+  size: 242, 231
+  orig: 300, 300
+  offset: 29, 49
+  index: -1
+烟雾ww 拷贝
+  rotate: true
+  xy: 1190, 88
+  size: 161, 148
+  orig: 172, 158
+  offset: 5, 5
+  index: -1

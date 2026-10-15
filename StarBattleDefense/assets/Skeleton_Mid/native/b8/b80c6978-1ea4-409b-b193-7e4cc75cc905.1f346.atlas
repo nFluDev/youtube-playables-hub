@@ -1,0 +1,244 @@
+
+燃烧瓶.png
+size: 1886,924
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ray
+  rotate: true
+  xy: 1632, 150
+  size: 93, 94
+  orig: 109, 110
+  offset: 9, 8
+  index: -1
+图层 1
+  rotate: true
+  xy: 38, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 10
+  rotate: true
+  xy: 984, 52
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 11
+  rotate: true
+  xy: 1142, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 12
+  rotate: true
+  xy: 1168, 52
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 13
+  rotate: true
+  xy: 1326, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 14
+  rotate: true
+  xy: 1352, 52
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 15
+  rotate: true
+  xy: 1510, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 2
+  rotate: true
+  xy: 222, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 3
+  rotate: true
+  xy: 406, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 4
+  rotate: true
+  xy: 432, 52
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 5
+  rotate: true
+  xy: 590, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 6
+  rotate: true
+  xy: 616, 52
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 7
+  rotate: true
+  xy: 774, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 8
+  rotate: true
+  xy: 800, 52
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+图层 9
+  rotate: true
+  xy: 958, 488
+  size: 434, 182
+  orig: 434, 182
+  offset: 0, 0
+  index: -1
+打击1
+  rotate: false
+  xy: 1800, 497
+  size: 83, 67
+  orig: 89, 72
+  offset: 3, 2
+  index: -1
+打击2
+  rotate: false
+  xy: 1694, 497
+  size: 104, 67
+  orig: 106, 69
+  offset: 0, 0
+  index: -1
+火焰弹_爆炸_002
+  rotate: false
+  xy: 1694, 566
+  size: 164, 156
+  orig: 240, 240
+  offset: 40, 50
+  index: -1
+火焰弹_爆炸_003
+  rotate: true
+  xy: 1694, 724
+  size: 198, 187
+  orig: 240, 240
+  offset: 21, 38
+  index: -1
+火焰弹_爆炸_004
+  rotate: false
+  xy: 1632, 245
+  size: 208, 196
+  orig: 240, 240
+  offset: 15, 35
+  index: -1
+火焰弹_爆炸_005
+  rotate: false
+  xy: 38, 292
+  size: 206, 194
+  orig: 240, 240
+  offset: 16, 36
+  index: -1
+火焰弹_爆炸_006
+  rotate: true
+  xy: 246, 293
+  size: 193, 184
+  orig: 240, 240
+  offset: 24, 40
+  index: -1
+烟雾1
+  rotate: false
+  xy: 2, 4
+  size: 302, 286
+  orig: 307, 300
+  offset: 4, 1
+  index: -1
+白烟
+  rotate: false
+  xy: 2, 292
+  size: 34, 630
+  orig: 34, 654
+  offset: 0, 6
+  index: -1
+裂痕
+  rotate: true
+  xy: 306, 2
+  size: 162, 88
+  orig: 178, 93
+  offset: 10, 1
+  index: -1
+闪光
+  rotate: false
+  xy: 306, 166
+  size: 124, 125
+  orig: 160, 158
+  offset: 22, 16
+  index: -1
+雷/2
+  rotate: true
+  xy: 396, 3
+  size: 47, 400
+  orig: 49, 406
+  offset: 1, 3
+  index: -1
+雷/3
+  rotate: false
+  xy: 1586, 43
+  size: 44, 398
+  orig: 49, 406
+  offset: 2, 4
+  index: -1
+雷/4
+  rotate: false
+  xy: 1842, 44
+  size: 42, 397
+  orig: 49, 406
+  offset: 4, 4
+  index: -1
+雷/5
+  rotate: true
+  xy: 1189, 5
+  size: 45, 395
+  orig: 49, 406
+  offset: 1, 3
+  index: -1
+雷/6
+  rotate: true
+  xy: 798, 4
+  size: 46, 389
+  orig: 49, 406
+  offset: 2, 4
+  index: -1
+雷/7
+  rotate: false
+  xy: 1536, 54
+  size: 45, 387
+  orig: 49, 406
+  offset: 2, 6
+  index: -1
+雷/8
+  rotate: true
+  xy: 1536, 443
+  size: 43, 324
+  orig: 49, 406
+  offset: 4, 20
+  index: -1

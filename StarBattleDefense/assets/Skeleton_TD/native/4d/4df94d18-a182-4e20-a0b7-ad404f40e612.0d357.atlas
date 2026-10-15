@@ -1,0 +1,34 @@
+
+se16.png
+size: 297,219
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+尾焰
+  rotate: false
+  xy: 251, 165
+  size: 44, 52
+  orig: 46, 54
+  offset: 1, 1
+  index: -1
+战略巡洋舰
+  rotate: false
+  xy: 2, 2
+  size: 247, 215
+  orig: 247, 215
+  offset: 0, 0
+  index: -1
+枪焰
+  rotate: false
+  xy: 251, 75
+  size: 22, 25
+  orig: 22, 25
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 251, 102
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1

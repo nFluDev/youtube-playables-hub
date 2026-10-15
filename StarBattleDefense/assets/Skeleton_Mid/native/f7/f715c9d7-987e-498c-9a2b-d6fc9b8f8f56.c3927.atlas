@@ -1,0 +1,97 @@
+
+液氮炸弹.png
+size: 400,740
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1dsdsda
+  rotate: false
+  xy: 212, 364
+  size: 183, 179
+  orig: 205, 205
+  offset: 15, 14
+  index: -1
+bullet1
+  rotate: false
+  xy: 50, 7
+  size: 38, 37
+  orig: 38, 37
+  offset: 0, 0
+  index: -1
+bullet2
+  rotate: true
+  xy: 2, 2
+  size: 42, 46
+  orig: 42, 46
+  offset: 0, 0
+  index: -1
+explode_areal
+  rotate: false
+  xy: 2, 46
+  size: 118, 109
+  orig: 119, 112
+  offset: 1, 2
+  index: -1
+particlex
+  rotate: false
+  xy: 368, 106
+  size: 21, 21
+  orig: 21, 21
+  offset: 0, 0
+  index: -1
+smog2_0000
+  rotate: true
+  xy: 368, 129
+  size: 32, 30
+  orig: 38, 38
+  offset: 3, 4
+  index: -1
+冰属性核弹
+  rotate: false
+  xy: 122, 16
+  size: 67, 139
+  orig: 226, 275
+  offset: 79, 21
+  index: -1
+打击3
+  rotate: false
+  xy: 210, 163
+  size: 187, 199
+  orig: 205, 205
+  offset: 12, 6
+  index: -1
+火焰弹1
+  rotate: false
+  xy: 202, 5
+  size: 164, 156
+  orig: 240, 240
+  offset: 40, 50
+  index: -1
+火焰弹2
+  rotate: false
+  xy: 2, 157
+  size: 198, 187
+  orig: 240, 240
+  offset: 21, 38
+  index: -1
+火焰弹3
+  rotate: false
+  xy: 2, 542
+  size: 208, 196
+  orig: 240, 240
+  offset: 15, 35
+  index: -1
+火焰弹4
+  rotate: false
+  xy: 2, 346
+  size: 206, 194
+  orig: 240, 240
+  offset: 16, 36
+  index: -1
+火焰弹5
+  rotate: true
+  xy: 212, 545
+  size: 193, 184
+  orig: 240, 240
+  offset: 24, 40
+  index: -1

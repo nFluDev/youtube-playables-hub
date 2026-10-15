@@ -1,0 +1,41 @@
+
+采集场.png
+size: 193, 355
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+1采集场
+  rotate: false
+  xy: 2, 2
+  size: 189, 154
+  orig: 256, 256
+  offset: 36, 52
+  index: -1
+未完成建筑1
+  rotate: false
+  xy: 56, 277
+  size: 105, 76
+  orig: 256, 256
+  offset: 67, 77
+  index: -1
+未完成建筑2
+  rotate: false
+  xy: 2, 158
+  size: 184, 117
+  orig: 256, 256
+  offset: 32, 57
+  index: -1
+烟雾
+  rotate: false
+  xy: 15, 316
+  size: 39, 37
+  orig: 39, 37
+  offset: 0, 0
+  index: -1
+烟雾2
+  rotate: true
+  xy: 2, 343
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1

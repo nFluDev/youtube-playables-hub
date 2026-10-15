@@ -1,0 +1,34 @@
+
+se10.png
+size: 131,77
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+yy
+  rotate: false
+  xy: 61, 34
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1
+机枪兵-body
+  rotate: true
+  xy: 2, 2
+  size: 73, 57
+  orig: 73, 58
+  offset: 0, 1
+  index: -1
+机枪兵-leg2
+  rotate: true
+  xy: 61, 7
+  size: 25, 41
+  orig: 25, 41
+  offset: 0, 0
+  index: -1
+枪焰
+  rotate: true
+  xy: 104, 10
+  size: 22, 25
+  orig: 22, 25
+  offset: 0, 0
+  index: -1

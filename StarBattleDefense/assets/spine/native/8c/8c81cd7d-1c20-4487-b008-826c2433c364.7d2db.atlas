@@ -1,0 +1,48 @@
+
+激光.png
+size: 120,150
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+光球1
+  rotate: false
+  xy: 81, 35
+  size: 37, 34
+  orig: 37, 34
+  offset: 0, 0
+  index: -1
+光球2
+  rotate: true
+  xy: 81, 71
+  size: 36, 35
+  orig: 36, 35
+  offset: 0, 0
+  index: -1
+光球3
+  rotate: true
+  xy: 81, 109
+  size: 39, 35
+  orig: 39, 35
+  offset: 0, 0
+  index: -1
+塔
+  rotate: false
+  xy: 2, 35
+  size: 77, 113
+  orig: 79, 114
+  offset: 1, 1
+  index: -1
+电流1
+  rotate: false
+  xy: 61, 2
+  size: 42, 31
+  orig: 44, 34
+  offset: 1, 2
+  index: -1
+电流2
+  rotate: false
+  xy: 2, 5
+  size: 57, 28
+  orig: 60, 30
+  offset: 1, 1
+  index: -1

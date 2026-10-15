@@ -1,0 +1,223 @@
+
+变异boss.png
+size: 699,534
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+00000
+  rotate: true
+  xy: 445, 23
+  size: 45, 30
+  orig: 315, 225
+  offset: 132, 84
+  index: -1
+00002
+  rotate: true
+  xy: 128, 54
+  size: 116, 81
+  orig: 315, 225
+  offset: 96, 62
+  index: -1
+00004
+  rotate: true
+  xy: 160, 177
+  size: 151, 112
+  orig: 315, 225
+  offset: 80, 55
+  index: -1
+00005
+  rotate: false
+  xy: 390, 295
+  size: 152, 116
+  orig: 315, 225
+  offset: 81, 54
+  index: -1
+00006
+  rotate: false
+  xy: 544, 294
+  size: 152, 117
+  orig: 315, 225
+  offset: 80, 54
+  index: -1
+00007
+  rotate: false
+  xy: 534, 413
+  size: 155, 119
+  orig: 315, 225
+  offset: 78, 54
+  index: -1
+00008
+  rotate: false
+  xy: 205, 411
+  size: 162, 121
+  orig: 315, 225
+  offset: 73, 52
+  index: -1
+00009
+  rotate: true
+  xy: 2, 2
+  size: 168, 124
+  orig: 315, 225
+  offset: 67, 49
+  index: -1
+00010
+  rotate: false
+  xy: 369, 413
+  size: 163, 119
+  orig: 315, 225
+  offset: 76, 52
+  index: -1
+baocia_0000
+  rotate: false
+  xy: 315, 72
+  size: 66, 48
+  orig: 129, 129
+  offset: 34, 41
+  index: -1
+baocia_0001
+  rotate: false
+  xy: 542, 21
+  size: 76, 53
+  orig: 129, 129
+  offset: 31, 41
+  index: -1
+baocia_0002
+  rotate: false
+  xy: 533, 126
+  size: 80, 55
+  orig: 129, 129
+  offset: 29, 42
+  index: -1
+baocia_0003
+  rotate: true
+  xy: 480, 76
+  size: 83, 51
+  orig: 129, 129
+  offset: 27, 46
+  index: -1
+baoquanaa_0000
+  rotate: true
+  xy: 636, 206
+  size: 86, 61
+  orig: 272, 272
+  offset: 93, 118
+  index: -1
+baoquanadd_0000
+  rotate: false
+  xy: 211, 12
+  size: 76, 52
+  orig: 136, 136
+  offset: 30, 38
+  index: -1
+baoquanadd_0002
+  rotate: false
+  xy: 289, 13
+  size: 76, 51
+  orig: 136, 136
+  offset: 30, 39
+  index: -1
+baoquanadd_0004
+  rotate: false
+  xy: 533, 76
+  size: 76, 48
+  orig: 136, 136
+  offset: 30, 41
+  index: -1
+baoquanadd_0006
+  rotate: false
+  xy: 367, 20
+  size: 76, 48
+  orig: 136, 136
+  offset: 30, 41
+  index: -1
+baoquanadd_0008
+  rotate: true
+  xy: 615, 105
+  size: 76, 48
+  orig: 136, 136
+  offset: 30, 41
+  index: -1
+baoquanadd_0010
+  rotate: true
+  xy: 620, 27
+  size: 76, 46
+  orig: 136, 136
+  offset: 30, 42
+  index: -1
+guangyun_0000
+  rotate: false
+  xy: 2, 172
+  size: 156, 156
+  orig: 272, 272
+  offset: 58, 58
+  index: -1
+冲击波
+  rotate: false
+  xy: 2, 330
+  size: 201, 202
+  orig: 203, 203
+  offset: 1, 0
+  index: -1
+变异boss-头
+  rotate: true
+  xy: 386, 161
+  size: 132, 138
+  orig: 132, 138
+  offset: 0, 0
+  index: -1
+变异boss-手
+  rotate: false
+  xy: 128, 2
+  size: 74, 50
+  orig: 74, 50
+  offset: 0, 0
+  index: -1
+变异boss-手2
+  rotate: true
+  xy: 211, 66
+  size: 109, 102
+  orig: 109, 102
+  offset: 0, 0
+  index: -1
+变异boss-翅膀
+  rotate: false
+  xy: 384, 70
+  size: 94, 89
+  orig: 94, 89
+  offset: 0, 0
+  index: -1
+变异boss-腿1
+  rotate: false
+  xy: 315, 122
+  size: 67, 84
+  orig: 67, 84
+  offset: 0, 0
+  index: -1
+变异boss-腿2
+  rotate: false
+  xy: 480, 2
+  size: 60, 72
+  orig: 60, 72
+  offset: 0, 0
+  index: -1
+变异boss-身体2
+  rotate: true
+  xy: 274, 208
+  size: 124, 110
+  orig: 124, 110
+  offset: 0, 0
+  index: -1
+地裂
+  rotate: false
+  xy: 526, 183
+  size: 108, 109
+  orig: 115, 115
+  offset: 4, 1
+  index: -1
+阴影
+  rotate: false
+  xy: 205, 334
+  size: 183, 75
+  orig: 189, 77
+  offset: 3, 1
+  index: -1

@@ -1,0 +1,83 @@
+
+se01.png
+size: 198,280
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+小狗c50-body
+  rotate: false
+  xy: 2, 68
+  size: 122, 89
+  orig: 180, 145
+  offset: 56, 40
+  index: -1
+小狗c50-hand1
+  rotate: true
+  xy: 64, 2
+  size: 64, 33
+  orig: 64, 33
+  offset: 0, 0
+  index: -1
+小狗c50-hand3
+  rotate: false
+  xy: 94, 186
+  size: 23, 46
+  orig: 24, 46
+  offset: 1, 0
+  index: -1
+小狗c50-leg
+  rotate: true
+  xy: 2, 15
+  size: 51, 60
+  orig: 54, 63
+  offset: 2, 2
+  index: -1
+小狗z50-body
+  rotate: true
+  xy: 2, 159
+  size: 119, 90
+  orig: 119, 90
+  offset: 0, 0
+  index: -1
+小狗z50-leg
+  rotate: false
+  xy: 99, 13
+  size: 54, 40
+  orig: 57, 42
+  offset: 2, 1
+  index: -1
+尾巴
+  rotate: true
+  xy: 126, 55
+  size: 87, 70
+  orig: 87, 70
+  offset: 0, 0
+  index: -1
+腿
+  rotate: false
+  xy: 94, 234
+  size: 29, 44
+  orig: 29, 45
+  offset: 0, 1
+  index: -1
+腿2
+  rotate: true
+  xy: 94, 165
+  size: 19, 30
+  orig: 19, 30
+  offset: 0, 0
+  index: -1
+腿3
+  rotate: true
+  xy: 155, 7
+  size: 46, 34
+  orig: 46, 34
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 126, 144
+  size: 134, 69
+  orig: 139, 73
+  offset: 2, 2
+  index: -1

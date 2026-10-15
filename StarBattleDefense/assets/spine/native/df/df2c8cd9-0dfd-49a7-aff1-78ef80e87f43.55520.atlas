@@ -1,0 +1,48 @@
+
+碎裂.png
+size: 270,276
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 191, 2
+  size: 38, 31
+  orig: 40, 32
+  offset: 1, 1
+  index: -1
+2
+  rotate: true
+  xy: 191, 35
+  size: 112, 77
+  orig: 112, 77
+  offset: 0, 0
+  index: -1
+3
+  rotate: true
+  xy: 192, 149
+  size: 125, 76
+  orig: 127, 78
+  offset: 1, 2
+  index: -1
+4
+  rotate: true
+  xy: 99, 16
+  size: 165, 90
+  orig: 166, 91
+  offset: 1, 1
+  index: -1
+5
+  rotate: true
+  xy: 2, 2
+  size: 179, 95
+  orig: 180, 95
+  offset: 1, 0
+  index: -1
+6
+  rotate: false
+  xy: 2, 183
+  size: 188, 91
+  orig: 188, 93
+  offset: 0, 1
+  index: -1

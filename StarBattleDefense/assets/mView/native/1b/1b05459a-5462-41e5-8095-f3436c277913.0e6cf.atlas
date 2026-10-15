@@ -1,0 +1,20 @@
+
+引导手指.png
+size: 333,238
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+手
+  rotate: false
+  xy: 2, 2
+  size: 143, 234
+  orig: 145, 236
+  offset: 1, 1
+  index: -1
+波纹
+  rotate: false
+  xy: 147, 52
+  size: 184, 184
+  orig: 188, 188
+  offset: 2, 2
+  index: -1

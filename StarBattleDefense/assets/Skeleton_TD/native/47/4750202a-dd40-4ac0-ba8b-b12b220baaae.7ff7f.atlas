@@ -1,0 +1,125 @@
+
+巡洋舰.png
+size: 1302,308
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+frame_0
+  rotate: false
+  xy: 2, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_1
+  rotate: false
+  xy: 132, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_2
+  rotate: false
+  xy: 262, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_3
+  rotate: false
+  xy: 392, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_4
+  rotate: false
+  xy: 522, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_5
+  rotate: false
+  xy: 652, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_6
+  rotate: false
+  xy: 782, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_7
+  rotate: false
+  xy: 912, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_8
+  rotate: false
+  xy: 1042, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_9
+  rotate: false
+  xy: 1172, 2
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_10
+  rotate: false
+  xy: 2, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_11
+  rotate: false
+  xy: 132, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_12
+  rotate: false
+  xy: 262, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_13
+  rotate: false
+  xy: 392, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_14
+  rotate: false
+  xy: 522, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_15
+  rotate: false
+  xy: 652, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1
+frame_16
+  rotate: false
+  xy: 782, 155
+  size: 128, 151
+  orig: 128, 151
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,76 @@
+
+se11.png
+size: 252,149
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1/1
+  rotate: true
+  xy: 170, 65
+  size: 37, 36
+  orig: 42, 42
+  offset: 2, 3
+  index: -1
+1/2
+  rotate: false
+  xy: 200, 104
+  size: 43, 43
+  orig: 49, 50
+  offset: 3, 3
+  index: -1
+1/3
+  rotate: false
+  xy: 208, 60
+  size: 42, 42
+  orig: 50, 49
+  offset: 4, 3
+  index: -1
+1/4
+  rotate: false
+  xy: 200, 17
+  size: 41, 41
+  orig: 49, 49
+  offset: 4, 4
+  index: -1
+1/5
+  rotate: false
+  xy: 2, 65
+  size: 82, 82
+  orig: 82, 82
+  offset: 0, 0
+  index: -1
+1/6
+  rotate: false
+  xy: 86, 65
+  size: 82, 82
+  orig: 82, 82
+  offset: 0, 0
+  index: -1
+yy
+  rotate: true
+  xy: 2, 2
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1
+喷火兵-身体
+  rotate: false
+  xy: 45, 4
+  size: 78, 59
+  orig: 78, 59
+  offset: 0, 0
+  index: -1
+机枪兵-body
+  rotate: false
+  xy: 125, 6
+  size: 73, 57
+  orig: 73, 58
+  offset: 0, 1
+  index: -1
+机枪兵-leg2
+  rotate: false
+  xy: 170, 106
+  size: 25, 41
+  orig: 25, 41
+  offset: 0, 0
+  index: -1

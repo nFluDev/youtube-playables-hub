@@ -1,0 +1,48 @@
+
+se04.png
+size: 239,567
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+土堆
+  rotate: true
+  xy: 2, 12
+  size: 276, 109
+  orig: 278, 111
+  offset: 1, 1
+  index: -1
+地刺
+  rotate: false
+  xy: 185, 340
+  size: 52, 90
+  orig: 70, 120
+  offset: 8, 17
+  index: -1
+手
+  rotate: true
+  xy: 2, 290
+  size: 140, 181
+  orig: 142, 184
+  offset: 1, 1
+  index: -1
+烟雾
+  rotate: false
+  xy: 113, 177
+  size: 122, 111
+  orig: 122, 111
+  offset: 0, 0
+  index: -1
+身体
+  rotate: false
+  xy: 2, 432
+  size: 220, 133
+  orig: 223, 135
+  offset: 1, 1
+  index: -1
+阴影
+  rotate: true
+  xy: 113, 2
+  size: 173, 89
+  orig: 177, 93
+  offset: 2, 2
+  index: -1

@@ -1,0 +1,41 @@
+
+合体闪电.png
+size: 198,305
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+激光x1
+  rotate: false
+  xy: 2, 5
+  size: 41, 298
+  orig: 41, 298
+  offset: 0, 0
+  index: -1
+激光x2
+  rotate: false
+  xy: 84, 6
+  size: 37, 297
+  orig: 37, 297
+  offset: 0, 0
+  index: -1
+激光x3
+  rotate: false
+  xy: 45, 2
+  size: 37, 301
+  orig: 37, 301
+  offset: 0, 0
+  index: -1
+激光x4
+  rotate: false
+  xy: 123, 5
+  size: 36, 298
+  orig: 36, 298
+  offset: 0, 0
+  index: -1
+激光x5
+  rotate: false
+  xy: 161, 7
+  size: 35, 296
+  orig: 35, 296
+  offset: 0, 0
+  index: -1

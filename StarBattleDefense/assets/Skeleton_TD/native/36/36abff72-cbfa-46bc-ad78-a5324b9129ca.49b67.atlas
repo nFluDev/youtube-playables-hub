@@ -1,0 +1,55 @@
+
+se17.png
+size: 346,260
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 127, 26
+  size: 44, 111
+  orig: 63, 128
+  offset: 7, 10
+  index: -1
+2
+  rotate: true
+  xy: 240, 34
+  size: 36, 104
+  orig: 58, 127
+  offset: 7, 8
+  index: -1
+body
+  rotate: true
+  xy: 2, 2
+  size: 68, 123
+  orig: 70, 125
+  offset: 1, 1
+  index: -1
+电1
+  rotate: true
+  xy: 2, 193
+  size: 65, 342
+  orig: 67, 345
+  offset: 1, 2
+  index: -1
+电2
+  rotate: true
+  xy: 2, 122
+  size: 69, 335
+  orig: 71, 338
+  offset: 1, 2
+  index: -1
+电3
+  rotate: true
+  xy: 2, 72
+  size: 48, 334
+  orig: 49, 337
+  offset: 1, 1
+  index: -1
+电圈
+  rotate: false
+  xy: 240, 9
+  size: 57, 23
+  orig: 68, 145
+  offset: 4, 64
+  index: -1

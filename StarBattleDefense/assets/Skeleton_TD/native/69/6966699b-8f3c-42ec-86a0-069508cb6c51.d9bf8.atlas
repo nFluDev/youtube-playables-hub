@@ -1,0 +1,55 @@
+
+se12.png
+size: 120,695
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+火焰弹_爆炸_002
+  rotate: false
+  xy: 2, 562
+  size: 93, 88
+  orig: 135, 135
+  offset: 22, 28
+  index: -1
+火焰弹_爆炸_003
+  rotate: false
+  xy: 2, 351
+  size: 111, 104
+  orig: 135, 135
+  offset: 12, 22
+  index: -1
+火焰弹_爆炸_004
+  rotate: false
+  xy: 2, 129
+  size: 116, 110
+  orig: 135, 135
+  offset: 9, 20
+  index: -1
+火焰弹_爆炸_005
+  rotate: false
+  xy: 2, 241
+  size: 114, 108
+  orig: 135, 135
+  offset: 10, 21
+  index: -1
+火焰弹_爆炸_006
+  rotate: false
+  xy: 2, 457
+  size: 109, 103
+  orig: 135, 135
+  offset: 13, 22
+  index: -1
+阴影
+  rotate: false
+  xy: 2, 652
+  size: 61, 41
+  orig: 63, 43
+  offset: 1, 1
+  index: -1
+雷车
+  rotate: true
+  xy: 2, 2
+  size: 125, 115
+  orig: 125, 115
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,153 @@
+
+建筑.png
+size: 804, 269
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+1采集场
+  rotate: true
+  xy: 127, 78
+  size: 189, 154
+  orig: 256, 256
+  offset: 36, 52
+  index: -1
+2兵营
+  rotate: true
+  xy: 555, 127
+  size: 140, 127
+  orig: 256, 256
+  offset: 48, 57
+  index: -1
+3重工厂
+  rotate: true
+  xy: 684, 134
+  size: 133, 118
+  orig: 256, 256
+  offset: 54, 63
+  index: -1
+4研究所
+  rotate: true
+  xy: 2, 76
+  size: 191, 123
+  orig: 256, 256
+  offset: 32, 59
+  index: -1
+5飞机场
+  rotate: true
+  xy: 402, 102
+  size: 165, 151
+  orig: 256, 256
+  offset: 41, 52
+  index: -1
+6地堡
+  rotate: false
+  xy: 684, 57
+  size: 115, 75
+  orig: 256, 256
+  offset: 61, 72
+  index: -1
+农民/激光0
+  rotate: false
+  xy: 555, 104
+  size: 21, 21
+  orig: 22, 23
+  offset: 1, 1
+  index: -1
+农民/激光1
+  rotate: false
+  xy: 619, 2
+  size: 27, 34
+  orig: 29, 36
+  offset: 1, 1
+  index: -1
+农民/激光2
+  rotate: true
+  xy: 714, 17
+  size: 38, 36
+  orig: 41, 38
+  offset: 1, 1
+  index: -1
+农民/激光3
+  rotate: false
+  xy: 619, 77
+  size: 60, 48
+  orig: 62, 50
+  offset: 1, 1
+  index: -1
+农民/激光4
+  rotate: true
+  xy: 144, 5
+  size: 71, 52
+  orig: 73, 55
+  offset: 1, 2
+  index: -1
+农民/激光5
+  rotate: true
+  xy: 284, 2
+  size: 79, 39
+  orig: 81, 42
+  offset: 1, 1
+  index: -1
+农民/火
+  rotate: true
+  xy: 619, 38
+  size: 37, 54
+  orig: 37, 54
+  offset: 0, 0
+  index: -1
+农民/身体
+  rotate: true
+  xy: 517, 16
+  size: 84, 100
+  orig: 93, 108
+  offset: 4, 4
+  index: -1
+农民/阴影
+  rotate: false
+  xy: 198, 8
+  size: 84, 68
+  orig: 86, 70
+  offset: 1, 1
+  index: -1
+大矿
+  rotate: true
+  xy: 432, 5
+  size: 95, 83
+  orig: 95, 86
+  offset: 0, 0
+  index: -1
+未完成建筑1
+  rotate: false
+  xy: 325, 5
+  size: 105, 76
+  orig: 256, 256
+  offset: 67, 77
+  index: -1
+未完成建筑2
+  rotate: true
+  xy: 283, 83
+  size: 184, 117
+  orig: 256, 256
+  offset: 32, 57
+  index: -1
+气矿/烟雾
+  rotate: true
+  xy: 675, 16
+  size: 39, 37
+  orig: 39, 37
+  offset: 0, 0
+  index: -1
+气矿/烟雾2
+  rotate: false
+  xy: 402, 89
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+气矿/身体
+  rotate: false
+  xy: 2, 2
+  size: 140, 72
+  orig: 143, 74
+  offset: 2, 1
+  index: -1

@@ -1,0 +1,69 @@
+
+m003.png
+size: 247,118
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+液体
+  rotate: false
+  xy: 224, 15
+  size: 14, 49
+  orig: 46, 49
+  offset: 16, 0
+  index: -1
+脚1
+  rotate: true
+  xy: 165, 5
+  size: 21, 50
+  orig: 21, 50
+  offset: 0, 0
+  index: -1
+脚2
+  rotate: true
+  xy: 110, 3
+  size: 22, 53
+  orig: 22, 53
+  offset: 0, 0
+  index: -1
+脚3
+  rotate: true
+  xy: 201, 66
+  size: 22, 43
+  orig: 22, 43
+  offset: 0, 0
+  index: -1
+蟹钳1
+  rotate: true
+  xy: 158, 28
+  size: 31, 64
+  orig: 31, 64
+  offset: 0, 0
+  index: -1
+蟹钳2
+  rotate: false
+  xy: 158, 61
+  size: 41, 55
+  orig: 41, 55
+  offset: 0, 0
+  index: -1
+蟹钳4
+  rotate: true
+  xy: 201, 90
+  size: 26, 44
+  orig: 26, 44
+  offset: 0, 0
+  index: -1
+身体
+  rotate: true
+  xy: 2, 2
+  size: 114, 106
+  orig: 114, 106
+  offset: 0, 0
+  index: -1
+阴影
+  rotate: true
+  xy: 110, 27
+  size: 89, 46
+  orig: 92, 48
+  offset: 1, 1
+  index: -1
