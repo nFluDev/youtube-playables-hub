@@ -118,6 +118,29 @@ def resolve_unity_webgl(base_url, html, dest_dir):
         except Exception:
             pass
 
+    # 3. Unity Addressables (StreamingAssets/aa/catalog.json and settings.json)
+    catalog_rel_paths = [
+        "StreamingAssets/aa/catalog.json",
+        "StreamingAssets/aa/WebGL/catalog.json",
+        "StreamingAssets/aa/settings.json"
+    ]
+    for cat_rel in catalog_rel_paths:
+        cat_url = f"{base_url}/{cat_rel}"
+        cat_dest = os.path.join(dest_dir, cat_rel)
+        if download_file(cat_url, cat_dest):
+            unity_files.add(cat_rel)
+            try:
+                with open(cat_dest, "r", errors="ignore") as fp:
+                    cat_json = json.load(fp)
+                internal_ids = cat_json.get("m_InternalIds", [])
+                for item in internal_ids:
+                    if isinstance(item, str) and item.endswith(".bundle"):
+                        bundle_path = item.replace("{UnityEngine.AddressableAssets.Addressables.RuntimePath}", "StreamingAssets/aa")
+                        bundle_path = bundle_path.lstrip("/")
+                        unity_files.add(bundle_path)
+            except Exception:
+                pass
+
     return unity_files
 
 def resolve_cocos_creator(base_url, html, dest_dir):

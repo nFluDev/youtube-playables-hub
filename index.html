@@ -2243,7 +2243,7 @@
       return `
         <div class="rec-card" data-id="${g.id}">
           <div class="rec-thumb-box">
-            <img src="${thumbUrl}" alt="${escapeHtml(g.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='/api/thumb?url='+encodeURIComponent('${encodeURIComponent(thumbUrl)}');}else{this.outerHTML='<div class=\\'thumb-placeholder\\' style=\\'font-size:26px;\\'>🎮</div>';}">
+            <img src="${thumbUrl}" data-orig="${thumbUrl}" alt="${escapeHtml(g.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="window.handleThumbError(this, true)">
             <div class="rec-badge">${g.downloaded ? '🟢 Hazır' : '🔥 Öneri'}</div>
           </div>
           <div class="rec-body">
@@ -2347,7 +2347,7 @@
       const isDl = g.downloaded;
       const thumbUrl = g.thumb || '';
       const thumbHtml = thumbUrl
-        ? `<img class="thumb-img" src="${thumbUrl}" alt="${escapeHtml(g.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='/api/thumb?url='+encodeURIComponent('${encodeURIComponent(thumbUrl)}');}else{this.outerHTML='<div class=\\'thumb-placeholder\\'>🎮</div>';}">`
+        ? `<img class="thumb-img" src="${thumbUrl}" data-orig="${thumbUrl}" alt="${escapeHtml(g.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="window.handleThumbError(this, false)">`
         : `<div class="thumb-placeholder">🎮</div>`;
 
       return `
@@ -2844,6 +2844,15 @@
   }, 5000);
 
   setInterval(checkSyncStatus, 30000);
+
+  window.handleThumbError = function(img, isMini) {
+    if (!img.dataset.retried && img.dataset.orig) {
+      img.dataset.retried = '1';
+      img.src = '/api/thumb?url=' + encodeURIComponent(img.dataset.orig);
+    } else {
+      img.outerHTML = `<div class="thumb-placeholder"${isMini ? ' style="font-size:26px;"' : ''}>🎮</div>`;
+    }
+  };
 
   function escapeHtml(str) {
     if (!str) return '';

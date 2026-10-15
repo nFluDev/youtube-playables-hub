@@ -185,70 +185,109 @@ async function resolveGameCdnBase(gameId) {
     return cdnCache[gameId];
   }
 
-  return new Promise((resolve) => {
-    const url = `https://www.youtube.com/playables/${gameId}`;
-    const req = https.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
-        'Cookie': 'SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiA_LyaBg; CONSENT=PENDING+999; PREF=hl=en&gl=US',
-        'Accept-Language': 'en-US,en;q=0.9'
-      },
-      timeout: 10000
-    }, (res) => {
-      let data = '';
-      res.on('data', c => data += c);
-      res.on('end', () => {
-        // 1. Standard YouTube Playables CDN (*.playables.usercontent.goog)
-        const mPlayables = data.match(/https:\/\/([a-zA-Z0-9_-]+\.playables\.usercontent\.goog[^\s"\'><]+)/);
-        if (mPlayables) {
-          const rawUrl = mPlayables[0].split('#')[0];
-          const base = rawUrl.substring(0, rawUrl.lastIndexOf('/'));
-          cdnCache[gameId] = base;
-          saveCdnCache();
-          return resolve(base);
+  function fetchUrlWithRedirects(targetUrl, maxRedirects = 5) {
+    return new Promise((resolve) => {
+      if (maxRedirects <= 0) return resolve(null);
+
+      const client = targetUrl.startsWith('https:') ? https : http;
+      const req = client.get(targetUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+          'Cookie': 'SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiA_LyaBg; CONSENT=PENDING+999; PREF=hl=en&gl=US',
+          'Accept-Language': 'en-US,en;q=0.9'
+        },
+        timeout: 10000
+      }, (res) => {
+        if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+          try {
+            const redirectUrl = new URL(res.headers.location, targetUrl).toString();
+            return fetchUrlWithRedirects(redirectUrl, maxRedirects - 1).then(resolve);
+          } catch(e) {}
         }
 
-        // 2. Google H5Games / GameSnacks (*.h5games.usercontent.goog/v/<version>)
-        const mH5 = data.match(/https:\/\/([a-zA-Z0-9_-]+\.h5games\.usercontent\.goog\/v\/[a-zA-Z0-9_-]+)/);
-        if (mH5) {
-          const base = mH5[0];
-          cdnCache[gameId] = base;
-          saveCdnCache();
-          return resolve(base);
-        }
+        let data = '';
+        res.on('data', c => data += c);
+        res.on('end', () => {
+          // 1. Standard YouTube Playables CDN (*.playables.usercontent.goog)
+          const mPlayables = data.match(/https:\/\/([a-zA-Z0-9_-]+\.playables\.usercontent\.goog[^\s"\'><]+)/);
+          if (mPlayables) {
+            const rawUrl = mPlayables[0].split('#')[0];
+            const base = rawUrl.substring(0, rawUrl.lastIndexOf('/'));
+            cdnCache[gameId] = base;
+            saveCdnCache();
+            return resolve(base);
+          }
 
+          // 2. Google H5Games / GameSnacks (*.h5games.usercontent.goog/v/<version>)
+          const mH5 = data.match(/https:\/\/([a-zA-Z0-9_-]+\.h5games\.usercontent\.goog\/v\/[a-zA-Z0-9_-]+)/);
+          if (mH5) {
+            const base = mH5[0];
+            cdnCache[gameId] = base;
+            saveCdnCache();
+            return resolve(base);
+          }
+
+          // 3. Any other usercontent.goog CDN host
+          const mAny = data.match(/https:\/\/([a-zA-Z0-9_.-]+\.usercontent\.goog\/[^\s"\'><]+)/);
+          if (mAny) {
+            const rawUrl = mAny[0].split('#')[0];
+            const base = rawUrl.substring(0, rawUrl.lastIndexOf('/'));
+            cdnCache[gameId] = base;
+            saveCdnCache();
+            return resolve(base);
+          }
+
+          resolve(null);
+        });
+      });
+
+      req.on('error', (err) => {
+        console.error(`[CDN Resolver] Error resolving game ${gameId}:`, err.message);
+        resolve(null);
+      });
+      req.on('timeout', () => {
+        req.destroy();
         resolve(null);
       });
     });
+  }
 
-    req.on('error', (err) => {
-      console.error(`[CDN Resolver] Error resolving game ${gameId}:`, err.message);
-      resolve(null);
-    });
-    req.on('timeout', () => {
-      req.destroy();
-      resolve(null);
-    });
-  });
+  return fetchUrlWithRedirects(`https://www.youtube.com/playables/${gameId}`);
 }
 
-// 5. Referer-based Absolute Path Rewriter for Game Assets
-// (Fixes common Unity WebGL bugs where /Build/... or /TemplateData/... are requested from root)
+// 5. Universal Referer-based Path Rewriter for Game Sub-Resources
+// (Seamlessly fixes Unity, Cocos, Phaser, Construct, Godot when assets are fetched relative to root)
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-  const p = req.path;
-  if (p.startsWith('/Build/') || p.startsWith('/TemplateData/') || p.startsWith('/assets/') || p.startsWith('/StreamingAssets/') || p.startsWith('/src/')) {
-    const ref = req.headers.referer;
-    if (ref) {
-      try {
-        const refUrl = new URL(ref);
-        const firstSegment = refUrl.pathname.split('/').filter(Boolean)[0];
-        if (firstSegment && folderToGameMap.has(firstSegment.toLowerCase())) {
-          req.url = `/${firstSegment}${req.url}`;
-          return next();
-        }
-      } catch (e) {}
-    }
+  const rawPath = req.path;
+
+  // Skip system routes
+  if (rawPath === '/' || rawPath === '/index.html' || rawPath === '/favicon.ico' || 
+      rawPath === '/playables_api_mock.js' || rawPath.startsWith('/api/') || 
+      rawPath.startsWith('/uploads/')) {
+    return next();
+  }
+
+  // Check if first segment is already a known game folder
+  const parts = rawPath.replace(/^\//, '').split('/');
+  const first = parts[0] ? parts[0].toLowerCase() : '';
+  if (folderToGameMap.has(first)) {
+    return next(); // Already properly prefixed with game folder
+  }
+
+  // If not already prefixed, check the Referer header to see which game initiated the request
+  const ref = req.headers.referer;
+  if (ref) {
+    try {
+      const refUrl = new URL(ref);
+      const refSegments = refUrl.pathname.split('/').filter(Boolean);
+      const refGame = refSegments[0] ? refSegments[0].toLowerCase() : '';
+      if (refGame && folderToGameMap.has(refGame)) {
+        const game = folderToGameMap.get(refGame);
+        req.url = `/${game.folder}${req.url}`;
+        return next();
+      }
+    } catch (e) {}
   }
   next();
 });
@@ -288,8 +327,15 @@ app.use(async (req, res, next) => {
 
     const isIndex = !subPath || subPath === 'index.html';
 
-    const fetchAndStream = (remoteUrl, isFallback = false) => {
-      https.get(remoteUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 20000 }, (remoteRes) => {
+    const fetchAndStream = (remoteUrl, isFallback = false, redirectHops = 3) => {
+      const client = remoteUrl.startsWith('https:') ? https : http;
+      client.get(remoteUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 20000 }, (remoteRes) => {
+        if ([301, 302, 307, 308].includes(remoteRes.statusCode) && remoteRes.headers.location && redirectHops > 0) {
+          try {
+            const redirectUrl = new URL(remoteRes.headers.location, remoteUrl).toString();
+            return fetchAndStream(redirectUrl, isFallback, redirectHops - 1);
+          } catch(e) {}
+        }
         if (remoteRes.statusCode === 200) {
           fs.mkdirSync(path.dirname(localFile), { recursive: true });
 
@@ -1063,20 +1109,37 @@ app.all(['/api/sync', '/api/sync/run'], async (req, res) => {
 // Thumbnail proxy to fix broken images / 403 / CORS
 const thumbCache = new Map();
 app.get('/api/thumb', async (req, res) => {
-  const thumbUrl = req.query.url;
-  if (!thumbUrl || !thumbUrl.startsWith('http')) {
+  let thumbUrl = req.query.url;
+  if (!thumbUrl) return res.redirect('/favicon.ico');
+
+  // Handle double or multiple URI encodings
+  while (typeof thumbUrl === 'string' && (thumbUrl.includes('%3A') || thumbUrl.includes('%2F') || thumbUrl.includes('%25'))) {
+    try {
+      const decoded = decodeURIComponent(thumbUrl);
+      if (decoded === thumbUrl) break;
+      thumbUrl = decoded;
+    } catch(e) { break; }
+  }
+
+  if (!thumbUrl.startsWith('http://') && !thumbUrl.startsWith('https://')) {
     return res.redirect('/favicon.ico');
   }
 
   if (thumbCache.has(thumbUrl)) {
     const cached = thumbCache.get(thumbUrl);
     res.setHeader('Content-Type', cached.contentType);
-    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.setHeader('Cache-Control', 'public, max-age=604800');
     return res.send(cached.buffer);
   }
 
-  const https = thumbUrl.startsWith('https') ? require('https') : require('http');
-  https.get(thumbUrl, { headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': '' } }, (remoteRes) => {
+  const client = thumbUrl.startsWith('https:') ? https : http;
+  client.get(thumbUrl, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+      'Referer': ''
+    },
+    timeout: 10000
+  }, (remoteRes) => {
     if (remoteRes.statusCode === 200) {
       const chunks = [];
       remoteRes.on('data', chunk => chunks.push(chunk));
@@ -1085,7 +1148,7 @@ app.get('/api/thumb', async (req, res) => {
         const contentType = remoteRes.headers['content-type'] || 'image/jpeg';
         thumbCache.set(thumbUrl, { buffer, contentType });
         res.setHeader('Content-Type', contentType);
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.setHeader('Cache-Control', 'public, max-age=604800');
         res.send(buffer);
       });
     } else {

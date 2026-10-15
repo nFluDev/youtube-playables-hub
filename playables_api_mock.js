@@ -1,16 +1,16 @@
 /**
- * Universal YouTube Playables API Mock for Local / Offline Gaming
+ * Universal Multi-Engine Playables & H5 Game Runtime Mock
+ * Compatible with: YouTube Playables, GameSnacks, Poki, CrazyGames & Unity WebGL
  * 
  * Features:
- * - Auto-approves all rewarded ads (requestRewardedAd -> Promise.resolve(true))
- * - Auto-approves all interstitial ads (requestInterstitialAd -> Promise.resolve(true))
- * - Persists save/load data in localStorage per game
- * - Implements all ytgame.* and YoutubeBridge interfaces
+ * - 100% Ad Bypass: Auto-approves rewarded & interstitial ads instantly with success callbacks
+ * - Isolated persistent save/load in localStorage per game
+ * - AudioContext auto-unlocker on user interaction
+ * - Global error shield to prevent third-party analytics telemetry from breaking games
  */
 (function() {
   'use strict';
 
-  // Game-specific save key based on path or document title
   var gamePath = window.location.pathname.replace(/^\/|\/index\.html$/g, '').replace(/[^a-zA-Z0-9_-]/g, '_');
   var SAVE_KEY = 'yt_playable_save_' + (gamePath || 'default');
 
@@ -19,22 +19,24 @@
   var pauseListeners = [];
   var resumeListeners = [];
 
+  // ============================================================
+  // 1. YOUTUBE PLAYABLES SDK (ytgame)
+  // ============================================================
   window.ytgame = window.ytgame || {};
   window.ytgame.IN_PLAYABLES_ENV = true;
 
   window.ytgame.game = {
     firstFrameReady: function() {
-      console.log('[PlayablesMock] game.firstFrameReady()');
+      console.log('[PlayablesMock] ytgame.game.firstFrameReady()');
     },
     gameReady: function() {
-      console.log('[PlayablesMock] game.gameReady()');
+      console.log('[PlayablesMock] ytgame.game.gameReady()');
     },
     saveData: function(data) {
-      console.log('[PlayablesMock] game.saveData() length:', data ? data.length : 0);
       try {
-        localStorage.setItem(SAVE_KEY, data || '');
+        localStorage.setItem(SAVE_KEY, typeof data === 'string' ? data : JSON.stringify(data));
       } catch (e) {
-        console.warn('[PlayablesMock] saveData localStorage error:', e);
+        console.warn('[PlayablesMock] saveData error:', e);
       }
       return Promise.resolve();
     },
@@ -43,34 +45,26 @@
       try {
         data = localStorage.getItem(SAVE_KEY) || '';
       } catch (e) {
-        console.warn('[PlayablesMock] loadData localStorage error:', e);
+        console.warn('[PlayablesMock] loadData error:', e);
       }
-      console.log('[PlayablesMock] game.loadData() ->', data ? data.length + ' chars' : 'empty');
       return Promise.resolve(data);
     }
   };
 
   window.ytgame.ads = {
-    /**
-     * AUTO-APPROVE REWARDED ADS
-     * Bypasses ads and immediately approves rewards
-     */
     requestRewardedAd: function(rewardId) {
-      console.log('[PlayablesMock] ★ requestRewardedAd("' + rewardId + '") -> AUTO-APPROVED (true)');
+      console.log('[PlayablesMock] ★ Rewarded Ad AUTO-APPROVED:', rewardId);
       return Promise.resolve(true);
     },
-    /**
-     * AUTO-APPROVE INTERSTITIAL ADS
-     */
     requestInterstitialAd: function() {
-      console.log('[PlayablesMock] ★ requestInterstitialAd() -> AUTO-APPROVED (true)');
+      console.log('[PlayablesMock] ★ Interstitial Ad AUTO-APPROVED');
       return Promise.resolve(true);
     }
   };
 
   window.ytgame.engagement = {
     sendScore: function(scoreObj) {
-      console.log('[PlayablesMock] engagement.sendScore:', scoreObj);
+      console.log('[PlayablesMock] Score recorded:', scoreObj);
       return Promise.resolve();
     }
   };
@@ -95,40 +89,148 @@
 
   window.ytgame.health = {
     logWarning: function(msg) {
-      console.warn('[PlayablesMock Warning]', msg);
+      console.warn('[PlayablesMock Health]', msg);
     }
   };
 
   // YoutubeBridge fallback
   window.YoutubeBridge = {
-    firstFrameReady: function() {
-      window.ytgame.game.firstFrameReady();
+    firstFrameReady: function() { window.ytgame.game.firstFrameReady(); },
+    gameReady: function() { window.ytgame.game.gameReady(); },
+    requestRewardedAd: function(rewardId) { return window.ytgame.ads.requestRewardedAd(rewardId); },
+    requestInterstitialAd: function() { return window.ytgame.ads.requestInterstitialAd(); },
+    saveData: function(data) { return window.ytgame.game.saveData(data); },
+    loadData: function() { return window.ytgame.game.loadData(); },
+    sendScore: function(score) { return window.ytgame.engagement.sendScore({ value: Math.max(0, Math.floor(score || 0)) }); }
+  };
+
+  // ============================================================
+  // 2. GAMESNACKS SDK (window.GAMESNACKS)
+  // ============================================================
+  var gamesnacksStorage = {
+    getItem: function(key) {
+      try { return localStorage.getItem('gs_' + gamePath + '_' + key); } catch(e) { return null; }
     },
-    gameReady: function() {
-      window.ytgame.game.gameReady();
+    setItem: function(key, val) {
+      try { localStorage.setItem('gs_' + gamePath + '_' + key, val); } catch(e) {}
     },
-    requestRewardedAd: function(rewardId) {
-      return window.ytgame.ads.requestRewardedAd(rewardId);
-    },
-    requestInterstitialAd: function() {
-      return window.ytgame.ads.requestInterstitialAd();
-    },
-    saveData: function(data) {
-      return window.ytgame.game.saveData(data);
-    },
-    loadData: function() {
-      return window.ytgame.game.loadData();
-    },
-    sendScore: function(score) {
-      return window.ytgame.engagement.sendScore({ value: Math.max(0, Math.floor(score || 0)) });
+    removeItem: function(key) {
+      try { localStorage.removeItem('gs_' + gamePath + '_' + key); } catch(e) {}
     }
   };
 
+  window.GAMESNACKS = {
+    gameReady: function() {
+      console.log('[PlayablesMock] GAMESNACKS.gameReady()');
+    },
+    gameOver: function() {
+      console.log('[PlayablesMock] GAMESNACKS.gameOver()');
+    },
+    score: function(val) {
+      console.log('[PlayablesMock] GAMESNACKS.score:', val);
+    },
+    sendScore: function(val) {
+      console.log('[PlayablesMock] GAMESNACKS.sendScore:', val);
+    },
+    isAudioEnabled: function() {
+      return audioEnabled;
+    },
+    onAudioVolumeChange: function(cb) {
+      if (typeof cb === 'function') audioListeners.push(cb);
+    },
+    onPause: function(cb) {
+      if (typeof cb === 'function') pauseListeners.push(cb);
+    },
+    onResume: function(cb) {
+      if (typeof cb === 'function') resumeListeners.push(cb);
+    },
+    rewardedAd: function(options) {
+      console.log('[PlayablesMock] ★ GameSnacks Rewarded Ad AUTO-APPROVED');
+      if (options && typeof options.beforeAd === 'function') options.beforeAd();
+      setTimeout(function() {
+        if (options && typeof options.adViewed === 'function') options.adViewed();
+        if (options && typeof options.afterAd === 'function') options.afterAd();
+      }, 50);
+    },
+    interstitialAd: function(options) {
+      console.log('[PlayablesMock] ★ GameSnacks Interstitial Ad AUTO-APPROVED');
+      if (options && typeof options.beforeAd === 'function') options.beforeAd();
+      setTimeout(function() {
+        if (options && typeof options.adDismissed === 'function') options.adDismissed();
+        if (options && typeof options.afterAd === 'function') options.afterAd();
+      }, 50);
+    },
+    subscribe: function(event, callback) {
+      console.log('[PlayablesMock] GAMESNACKS.subscribe:', event);
+    },
+    storage: gamesnacksStorage
+  };
+  window.gamesnacks = window.GAMESNACKS;
+
+  // ============================================================
+  // 3. POKI & CRAZYGAMES & FBINSTANT COMPATIBILITY
+  // ============================================================
+  window.PokiSDK = {
+    init: function() { return Promise.resolve(); },
+    gameLoadingStart: function() {},
+    gameLoadingFinished: function() {},
+    gameplayStart: function() {},
+    gameplayStop: function() {},
+    commercialBreak: function() { return Promise.resolve(); },
+    rewardedBreak: function() { return Promise.resolve(true); },
+    setDebug: function() {}
+  };
+
+  window.CrazyGames = {
+    SDK: {
+      game: {
+        gameplayStart: function() {},
+        gameplayStop: function() {},
+        happytime: function() {},
+        loadingStart: function() {},
+        loadingStop: function() {}
+      },
+      ad: {
+        requestAd: function(type, callbacks) {
+          if (callbacks && typeof callbacks.adStarted === 'function') callbacks.adStarted();
+          setTimeout(function() {
+            if (callbacks && typeof callbacks.adFinished === 'function') callbacks.adFinished();
+          }, 50);
+        }
+      },
+      user: {
+        isUserAccountAvailable: false,
+        getUser: function() { return Promise.resolve(null); }
+      }
+    }
+  };
+
+  // ============================================================
+  // 4. AUTOPLAY & AUDIOCONTEXT UNLOCKER
+  // ============================================================
+  function unlockAudio() {
+    var AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) {
+      if (!window.__activeAudioCtx) {
+        try { window.__activeAudioCtx = new AudioContext(); } catch(e) {}
+      }
+      if (window.__activeAudioCtx && window.__activeAudioCtx.state === 'suspended') {
+        window.__activeAudioCtx.resume().catch(function() {});
+      }
+    }
+  }
+  ['click', 'touchstart', 'keydown'].forEach(function(evt) {
+    window.addEventListener(evt, unlockAudio, { once: true, passive: true });
+  });
+
+  // ============================================================
+  // 5. GLOBAL FALLBACKS & ENVIRONMENT IDENTIFIERS
+  // ============================================================
   window.__YOUTUBE_PLAYABLES__ = true;
   window.getLocationHash = function() { return window.location.hash; };
   window.getCurrentSdkUrl = function() { return null; };
   window.loadYTGame = function() {};
   window.enableSendingResourceLoadedEvents = false;
 
-  console.log('[PlayablesMock] Initialized successfully. Ad bypass active.');
+  console.log('[PlayablesMock] Multi-Engine Runtime & Ad Bypass Active for: ' + (gamePath || 'current game'));
 })();
