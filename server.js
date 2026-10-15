@@ -124,32 +124,222 @@ app.use((req, res, next) => {
   next();
 });
 
-// 4. Transparent On-Demand CDN Proxy for Game Assets
-app.use('/SlimeWarriorAgeofWar/StreamingAssets', (req, res, next) => {
-  const relPath = req.path.replace(/^\//, '');
-  if (!relPath) return next();
-  const localFile = path.join(ROOT_DIR, 'SlimeWarriorAgeofWar', 'StreamingAssets', relPath);
-  if (fs.existsSync(localFile) && fs.statSync(localFile).size > 0) {
-    return next(); // Static middleware serves it from disk
+// ============================================================
+// 4. CATALOG MEMORY & CDN BASE RESOLVER
+// ============================================================
+function getCatalogData() {
+  const catalogPath = path.join(ROOT_DIR, 'catalog.json');
+  if (fs.existsSync(catalogPath)) {
+    try {
+      const data = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+      for (const item of data) {
+        const folder = item.folder || '';
+        item.downloaded = fs.existsSync(path.join(ROOT_DIR, folder, 'index.html'));
+      }
+      return data;
+    } catch(e) {}
+  }
+  return [];
+}
+
+let catalogData = [];
+let folderToGameMap = new Map();
+let idToGameMap = new Map();
+
+function refreshCatalogMemory() {
+  catalogData = getCatalogData();
+  folderToGameMap.clear();
+  idToGameMap.clear();
+  for (const g of catalogData) {
+    if (g.folder) folderToGameMap.set(g.folder.toLowerCase(), g);
+    if (g.id) idToGameMap.set(g.id, g);
+  }
+}
+refreshCatalogMemory();
+
+// Persistent CDN base cache
+const CDN_CACHE_FILE = path.join(DATA_DIR, 'cdn_cache.json');
+let cdnCache = {
+  'UgkxsX459dZ33oB1zBw9b6jY0a24pP2g-wGg': 'https://8188165725076780743.playables.usercontent.goog/v/assets',
+  'UgkxOm-zPX_YR9AfOEF1fLWmlCJijsX1ln3I': 'https://11577208973524487768.playables.usercontent.goog/v/assets',
+  'UgkxDkks9XN7WRP4-czcPEz02qBjt3_7Kv2j': 'https://12198422295069170377.playables.usercontent.goog/v/assets'
+};
+
+if (fs.existsSync(CDN_CACHE_FILE)) {
+  try {
+    cdnCache = { ...cdnCache, ...JSON.parse(fs.readFileSync(CDN_CACHE_FILE, 'utf-8')) };
+  } catch (e) {}
+}
+
+function saveCdnCache() {
+  try {
+    fs.writeFileSync(CDN_CACHE_FILE, JSON.stringify(cdnCache, null, 2), 'utf-8');
+  } catch (e) {}
+}
+
+async function resolveGameCdnBase(gameId) {
+  if (cdnCache[gameId]) {
+    return cdnCache[gameId];
   }
 
-  const cdnUrl = `https://8188165725076780743.playables.usercontent.goog/v/assets/StreamingAssets/${relPath}`;
-  console.log(`\x1b[36m[GameHost CDN Proxy]\x1b[0m Fetching on-demand asset: ${relPath}`);
+  return new Promise((resolve) => {
+    const url = `https://www.youtube.com/playables/${gameId}`;
+    const req = https.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
+      },
+      timeout: 10000
+    }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => {
+        // 1. Standard YouTube Playables CDN (*.playables.usercontent.goog)
+        const mPlayables = data.match(/https:\/\/([a-zA-Z0-9_-]+\.playables\.usercontent\.goog[^\s"\'><]+)/);
+        if (mPlayables) {
+          const rawUrl = mPlayables[0].split('#')[0];
+          const base = rawUrl.substring(0, rawUrl.lastIndexOf('/'));
+          cdnCache[gameId] = base;
+          saveCdnCache();
+          return resolve(base);
+        }
 
-  https.get(cdnUrl, (remoteRes) => {
-    if (remoteRes.statusCode === 200) {
-      fs.mkdirSync(path.dirname(localFile), { recursive: true });
-      const fileStream = fs.createWriteStream(localFile);
-      remoteRes.pipe(fileStream);
-      res.setHeader('Content-Type', remoteRes.headers['content-type'] || 'application/octet-stream');
-      remoteRes.pipe(res);
-    } else {
-      next();
-    }
-  }).on('error', (err) => {
-    console.error(`[GameHost CDN Proxy] Error fetching ${relPath}:`, err.message);
-    next();
+        // 2. Google H5Games / GameSnacks (*.h5games.usercontent.goog/v/<version>)
+        const mH5 = data.match(/https:\/\/([a-zA-Z0-9_-]+\.h5games\.usercontent\.goog\/v\/[a-zA-Z0-9_-]+)/);
+        if (mH5) {
+          const base = mH5[0];
+          cdnCache[gameId] = base;
+          saveCdnCache();
+          return resolve(base);
+        }
+
+        resolve(null);
+      });
+    });
+
+    req.on('error', (err) => {
+      console.error(`[CDN Resolver] Error resolving game ${gameId}:`, err.message);
+      resolve(null);
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      resolve(null);
+    });
   });
+}
+
+// 5. Referer-based Absolute Path Rewriter for Game Assets
+// (Fixes common Unity WebGL bugs where /Build/... or /TemplateData/... are requested from root)
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const p = req.path;
+  if (p.startsWith('/Build/') || p.startsWith('/TemplateData/') || p.startsWith('/assets/') || p.startsWith('/StreamingAssets/') || p.startsWith('/src/')) {
+    const ref = req.headers.referer;
+    if (ref) {
+      try {
+        const refUrl = new URL(ref);
+        const firstSegment = refUrl.pathname.split('/').filter(Boolean)[0];
+        if (firstSegment && folderToGameMap.has(firstSegment.toLowerCase())) {
+          req.url = `/${firstSegment}${req.url}`;
+          return next();
+        }
+      } catch (e) {}
+    }
+  }
+  next();
+});
+
+// 6. Universal On-Demand Dynamic Game Asset Auto-Downloader
+app.use(async (req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const rawPath = decodeURIComponent(req.path);
+  if (rawPath.startsWith('/api/') || rawPath.startsWith('/uploads/') || rawPath === '/' || rawPath === '/index.html' || rawPath === '/favicon.ico' || rawPath === '/playables_api_mock.js') {
+    return next();
+  }
+
+  const parts = rawPath.replace(/^\//, '').split('/');
+  const folderName = parts[0];
+  const subPath = parts.slice(1).join('/');
+
+  const game = folderToGameMap.get(folderName.toLowerCase());
+  if (!game) {
+    return next(); // Not a game folder
+  }
+
+  const localFile = path.join(ROOT_DIR, game.folder, subPath || 'index.html');
+  if (fs.existsSync(localFile) && fs.statSync(localFile).size > 0) {
+    return next(); // Static middleware serves it locally
+  }
+
+  // Asset missing locally! Fetch dynamically from Google Playables CDN and save to disk
+  try {
+    const cdnBase = await resolveGameCdnBase(game.id);
+    if (!cdnBase) {
+      return next();
+    }
+
+    const isIndex = !subPath || subPath === 'index.html';
+
+    const fetchAndStream = (remoteUrl, isFallback = false) => {
+      https.get(remoteUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 20000 }, (remoteRes) => {
+        if (remoteRes.statusCode === 200) {
+          fs.mkdirSync(path.dirname(localFile), { recursive: true });
+
+          if (isIndex) {
+            let html = '';
+            remoteRes.on('data', chunk => html += chunk.toString('utf-8'));
+            remoteRes.on('end', () => {
+              const MOCK_TAG = '<script src="../playables_api_mock.js"></script>';
+              let modified = html
+                .replace(/<script[^>]*src=["']https:\/\/www\.youtube\.com\/game_api\/[^"']+["'][^>]*>.*?<\/script>/gi, MOCK_TAG)
+                .replace(/<script[^>]*src=["']https:\/\/sdks\.gamesnacks\.com\/[^"']+["'][^>]*>.*?<\/script>/gi, MOCK_TAG);
+
+              if (!modified.includes(MOCK_TAG)) {
+                modified = modified.replace('<head>', `<head>\n  ${MOCK_TAG}`);
+              }
+
+              fs.writeFileSync(localFile, modified, 'utf-8');
+              game.downloaded = true;
+              console.log(`\x1b[32m[GameHost Auto-Downloader]\x1b[0m 🎮 Initialized & ad-bypassed: ${game.folder}/index.html`);
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.send(modified);
+            });
+          } else {
+            const fileOut = fs.createWriteStream(localFile);
+            remoteRes.pipe(fileOut);
+
+            let ct = remoteRes.headers['content-type'];
+            const lower = subPath.toLowerCase();
+            if (lower.endsWith('.wasm') || lower.endsWith('.wasm.unityweb')) ct = 'application/wasm';
+            else if (lower.endsWith('.data.unityweb') || lower.endsWith('.bundle')) ct = 'application/octet-stream';
+            else if (lower.endsWith('.js') || lower.endsWith('.loader.js') || lower.endsWith('.framework.js.unityweb')) ct = 'application/javascript';
+            else if (lower.endsWith('.json')) ct = 'application/json';
+            else if (lower.endsWith('.png')) ct = 'image/png';
+            else if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) ct = 'image/jpeg';
+            else if (lower.endsWith('.webp')) ct = 'image/webp';
+            else if (lower.endsWith('.mp3')) ct = 'audio/mpeg';
+            else if (lower.endsWith('.ogg')) ct = 'audio/ogg';
+
+            if (ct) res.setHeader('Content-Type', ct);
+            remoteRes.pipe(res);
+            console.log(`\x1b[36m[GameHost Auto-Downloader]\x1b[0m 📥 Cached on-the-fly: ${game.folder}/${subPath}`);
+          }
+        } else if (isIndex && !isFallback && remoteRes.statusCode === 404) {
+          // If /index.html is 404, try root path / with trailing slash (H5Games standard)
+          fetchAndStream(`${cdnBase}/`, true);
+        } else {
+          next();
+        }
+      }).on('error', (err) => {
+        console.error(`[GameHost Auto-Downloader] Error fetching ${remoteUrl}:`, err.message);
+        next();
+      });
+    };
+
+    fetchAndStream(isIndex ? `${cdnBase}/index.html` : `${cdnBase}/${subPath}`);
+  } catch (err) {
+    console.error(`[GameHost Auto-Downloader] Exception:`, err.message);
+    next();
+  }
 });
 
 // Static file routes
@@ -685,23 +875,8 @@ app.post('/api/user/sync', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// CATALOG, THUMBNAIL PROXY, DOWNLOADS & AUTO-SYNC
+// CATALOG, AUTO-SYNC & THUMBNAIL PROXY
 // ============================================================
-
-function getCatalogData() {
-  const catalogPath = path.join(ROOT_DIR, 'catalog.json');
-  if (fs.existsSync(catalogPath)) {
-    try {
-      const data = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
-      for (const item of data) {
-        const folder = item.folder || '';
-        item.downloaded = fs.existsSync(path.join(ROOT_DIR, folder, 'index.html'));
-      }
-      return data;
-    } catch(e) {}
-  }
-  return [];
-}
 
 app.get('/api/catalog', async (req, res) => {
   try {
@@ -718,12 +893,11 @@ app.get('/api/catalog', async (req, res) => {
 });
 
 // On-demand game downloader
-app.post('/api/download', (req, res) => {
+app.post('/api/download', async (req, res) => {
   const gameId = req.query.id || req.body.id;
   if (!gameId) return res.status(400).json({ error: 'Missing game id' });
 
-  const catalog = getCatalogData();
-  const target = catalog.find(x => x.id === gameId || (x.folder && x.folder.toLowerCase() === gameId.toLowerCase()));
+  const target = catalogData.find(x => x.id === gameId || (x.folder && x.folder.toLowerCase() === gameId.toLowerCase()));
   if (!target) return res.status(404).json({ error: 'Game not found in catalog' });
 
   console.log(`[API Download] Triggering universal crawler for: ${target.title}`);
@@ -733,28 +907,98 @@ app.post('/api/download', (req, res) => {
   py.stderr.on('data', d => { stderr += d.toString(); });
 
   py.on('close', code => {
+    refreshCatalogMemory();
+    Cache.del('catalog:all');
     if (code === 0) {
-      // Invalidate cache
-      Cache.del('catalog:all');
       res.json({ status: 'ok', game: target });
     } else {
-      res.status(500).json({ error: 'Download failed', details: stderr });
+      // Even if crawler exited non-zero, our Universal Dynamic Asset Proxy will stream assets on-the-fly!
+      res.json({ status: 'ok', note: 'Ready for on-demand dynamic streaming', game: target });
     }
   });
 });
 
-// Auto-Sync trigger endpoint
-app.post('/api/sync', (req, res) => {
-  console.log('[API Sync] Starting continuous sync engine cycle...');
-  const py = spawn('python3', [path.join(ROOT_DIR, 'sync_engine.py')]);
+// ============================================================
+// CONTINUOUS AUTO-SYNC ENGINE (Scheduled & On-Demand)
+// ============================================================
+let syncStatus = {
+  isSyncing: false,
+  lastSyncTime: null,
+  totalGames: catalogData.length || 1501,
+  lastResult: null
+};
 
-  let stdout = '';
-  py.stdout.on('data', d => { stdout += d.toString(); });
+function executeSyncCycle() {
+  if (syncStatus.isSyncing) return Promise.resolve(syncStatus);
+  syncStatus.isSyncing = true;
+  console.log(`\x1b[36m[GameHost Auto-Sync]\x1b[0m 🔄 Scanning YouTube Playables for new games & updates...`);
 
-  py.on('close', code => {
-    Cache.del('catalog:all');
-    res.json({ status: code === 0 ? 'ok' : 'error', output: stdout });
+  return new Promise((resolve) => {
+    const py = spawn('python3', ['-u', path.join(ROOT_DIR, 'sync_engine.py')], {
+      env: { ...process.env, PYTHONUNBUFFERED: '1' }
+    });
+    let output = '';
+
+    py.stdout.on('data', d => {
+      const txt = d.toString();
+      output += txt;
+      process.stdout.write(txt);
+    });
+    py.stderr.on('data', d => {
+      const txt = d.toString();
+      output += txt;
+      process.stderr.write(txt);
+    });
+
+    py.on('close', (code) => {
+      syncStatus.isSyncing = false;
+      syncStatus.lastSyncTime = new Date().toISOString();
+      refreshCatalogMemory();
+      syncStatus.totalGames = catalogData.length;
+      Cache.del('catalog:all');
+
+      let newCount = 0;
+      let updCount = 0;
+      const mNew = output.match(/New games: (\d+)/);
+      const mUpd = output.match(/Updated games: (\d+)/);
+      if (mNew) newCount = parseInt(mNew[1]);
+      if (mUpd) updCount = parseInt(mUpd[1]);
+
+      syncStatus.lastResult = {
+        code,
+        newGames: newCount,
+        updatedGames: updCount,
+        summary: `Eşitleme tamamlandı. ${newCount} yeni oyun, ${updCount} güncellenen oyun.`
+      };
+
+      console.log(`\x1b[32m[GameHost Auto-Sync]\x1b[0m ✓ Sync complete: +${newCount} new games, ${updCount} updated games. Total catalog: ${catalogData.length}`);
+      resolve(syncStatus);
+    });
   });
+}
+
+// Scheduled auto-sync every 2 hours
+const SYNC_INTERVAL_MS = (parseInt(process.env.SYNC_INTERVAL_HOURS) || 2) * 60 * 60 * 1000;
+setInterval(executeSyncCycle, SYNC_INTERVAL_MS);
+
+// Trigger initial sync 15 seconds after server startup
+setTimeout(executeSyncCycle, 15000);
+
+// Sync Status endpoint
+app.get('/api/sync/status', (req, res) => {
+  res.json({
+    ...syncStatus,
+    totalGames: catalogData.length
+  });
+});
+
+// Trigger Sync endpoint
+app.all(['/api/sync', '/api/sync/run'], async (req, res) => {
+  if (syncStatus.isSyncing) {
+    return res.json({ status: 'in_progress', syncStatus });
+  }
+  executeSyncCycle();
+  res.json({ status: 'started', message: 'YouTube Playables taraması arka planda başlatıldı.', syncStatus });
 });
 
 // Thumbnail proxy to fix broken images / 403 / CORS

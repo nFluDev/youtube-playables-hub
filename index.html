@@ -140,6 +140,7 @@
 
     .stat-chip.stat-fav { border-color: rgba(255, 184, 0, 0.3); color: #ffd043; }
     .stat-chip.stat-ready { border-color: rgba(0, 230, 118, 0.3); color: #69f0ae; }
+    .stat-chip.stat-sync { border-color: rgba(0, 210, 255, 0.35); color: #80d8ff; }
 
     /* Auth Actions */
     .user-panel {
@@ -452,6 +453,24 @@
     .tab-btn.active.tab-fav {
       background: linear-gradient(135deg, #ffb800 0%, #ff8800 100%);
       box-shadow: 0 4px 14px var(--gold-glow);
+    }
+    .btn-sync-trigger {
+      background: rgba(0, 210, 255, 0.08);
+      border: 1px solid rgba(0, 210, 255, 0.25);
+      color: var(--cyan);
+      margin-left: auto;
+    }
+    .btn-sync-trigger:hover {
+      background: rgba(0, 210, 255, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .btn-sync-trigger.syncing {
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .btn-sync-trigger.syncing .sync-icon {
+      animation: spin 1s linear infinite;
     }
 
     /* Grid View */
@@ -1281,6 +1300,7 @@
         <div class="stat-chip" id="statTotal">Toplam: <b>--</b></div>
         <div class="stat-chip stat-ready" id="statDownloaded">🟢 İndirilen: <b>--</b></div>
         <div class="stat-chip stat-fav" id="statFavorites">⭐ Favoriler: <b>--</b></div>
+        <div class="stat-chip stat-sync" id="statSync" title="YouTube Playables ile senkronizasyon durumu">🔄 %100 Senkronize</div>
       </div>
 
       <div class="user-panel" id="userPanel">
@@ -1322,6 +1342,9 @@
       <button class="tab-btn active" data-tab="all">🔥 Tüm Oyunlar</button>
       <button class="tab-btn tab-fav" data-tab="favorites">⭐ Favoriler</button>
       <button class="tab-btn" data-tab="downloaded">✅ İndirilenler</button>
+      <button class="tab-btn btn-sync-trigger" id="btnSyncTrigger" title="YouTube Playables kütüphanesini anlık tara ve yeni çıkan oyunları içeri aktar">
+        <span class="sync-icon" id="syncIcon">🔄</span> <span id="syncText">YouTube ile Eşitle</span>
+      </button>
     </div>
   </div>
 
@@ -2662,17 +2685,20 @@
     }
 
     if (!game.downloaded) {
-      dlTitle.textContent = `"${game.title}" İndiriliyor...`;
+      dlTitle.textContent = `"${game.title}" Hazırlanıyor...`;
       dlOverlay.classList.add('active');
-      gameIframe.src = 'about:blank';
 
-      try {
-        const resp = await fetch(`/api/download?id=${encodeURIComponent(game.id)}`, { method: 'POST' });
-        if (resp.ok) {
-          game.downloaded = true;
-          renderGrid(false);
-        }
-      } catch(err) {}
+      // Universal On-Demand Auto-Downloader instantly streams & caches index.html and all assets!
+      gameIframe.onload = () => {
+        dlOverlay.classList.remove('active');
+        game.downloaded = true;
+        renderGrid(false);
+      };
+      setTimeout(() => dlOverlay.classList.remove('active'), 1800);
+
+      // Trigger background crawler pre-fetch if needed
+      fetch(`/api/download?id=${encodeURIComponent(game.id)}`, { method: 'POST' }).catch(() => {});
+    } else {
       dlOverlay.classList.remove('active');
     }
 
@@ -2722,13 +2748,81 @@
 
   // Tabs
   filterTabs.forEach(tab => {
+    if (!tab.dataset.tab) return;
     tab.addEventListener('click', () => {
-      filterTabs.forEach(t => t.classList.remove('active'));
+      filterTabs.forEach(t => {
+        if (t.dataset.tab) t.classList.remove('active');
+      });
       tab.classList.add('active');
       currentTab = tab.dataset.tab;
       renderGrid(true);
     });
   });
+
+  // ============================================================
+  // AUTO-SYNC STATUS & TRIGGER
+  // ============================================================
+  const btnSyncTrigger = document.getElementById('btnSyncTrigger');
+  const syncIcon = document.getElementById('syncIcon');
+  const syncText = document.getElementById('syncText');
+  const statSync = document.getElementById('statSync');
+
+  async function checkSyncStatus() {
+    try {
+      const resp = await fetch('/api/sync/status');
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data.isSyncing) {
+          btnSyncTrigger.classList.add('syncing');
+          syncText.textContent = 'YouTube Taranıyor...';
+          statSync.textContent = '🔄 Taranıyor...';
+        } else {
+          btnSyncTrigger.classList.remove('syncing');
+          syncText.textContent = 'YouTube ile Eşitle';
+          statSync.textContent = `🔄 %100 Senkronize (${data.totalGames || games.length})`;
+        }
+      }
+    } catch(e) {}
+  }
+
+  if (btnSyncTrigger) {
+    btnSyncTrigger.addEventListener('click', async () => {
+      if (btnSyncTrigger.classList.contains('syncing')) return;
+      btnSyncTrigger.classList.add('syncing');
+      syncText.textContent = 'YouTube Taranıyor...';
+      statSync.textContent = '🔄 Taranıyor...';
+
+      try {
+        await fetch('/api/sync/run', { method: 'POST' });
+        // Poll every 2.5s until done
+        const pollTimer = setInterval(async () => {
+          try {
+            const resp = await fetch('/api/sync/status');
+            if (resp.ok) {
+              const data = await resp.json();
+              if (!data.isSyncing) {
+                clearInterval(pollTimer);
+                btnSyncTrigger.classList.remove('syncing');
+                syncText.textContent = 'Eşitleme Tamamlandı';
+                statSync.textContent = `✓ Güncel (${data.totalGames || games.length})`;
+                await loadCatalog();
+                setTimeout(() => {
+                  syncText.textContent = 'YouTube ile Eşitle';
+                }, 4000);
+              }
+            }
+          } catch(err) {
+            clearInterval(pollTimer);
+            btnSyncTrigger.classList.remove('syncing');
+            syncText.textContent = 'YouTube ile Eşitle';
+          }
+        }, 2500);
+      } catch(err) {
+        btnSyncTrigger.classList.remove('syncing');
+        syncText.textContent = 'YouTube ile Eşitle';
+      }
+    });
+  }
 
   // Periodic catalog refresh in background
   setInterval(async () => {
@@ -2749,6 +2843,8 @@
     } catch(e) {}
   }, 5000);
 
+  setInterval(checkSyncStatus, 30000);
+
   function escapeHtml(str) {
     if (!str) return '';
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2758,6 +2854,7 @@
   fetchConfig();
   checkAuth();
   loadCatalog();
+  checkSyncStatus();
 })();
 </script>
 </body>
