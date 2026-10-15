@@ -44,8 +44,25 @@ async function initDB() {
         connectionTimeoutMillis: 8000
       });
 
-      // Test connection
-      const client = await pool.connect();
+      // Test connection with automatic SSL fallback retry
+      let client;
+      try {
+        client = await pool.connect();
+      } catch (connErr) {
+        if (connErr.message && (connErr.message.includes('does not support SSL') || connErr.message.includes('SSL is not enabled'))) {
+          console.log('ℹ PostgreSQL server does not support SSL. Retrying without SSL...');
+          await pool.end().catch(() => {});
+          pool = new Pool({
+            connectionString: DATABASE_URL,
+            ssl: false,
+            connectionTimeoutMillis: 8000
+          });
+          client = await pool.connect();
+        } else {
+          throw connErr;
+        }
+      }
+
       console.log('✓ Connected to PostgreSQL database');
       isPostgres = true;
 

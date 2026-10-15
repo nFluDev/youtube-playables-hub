@@ -22,6 +22,7 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const https = require('https');
+const compression = require('compression');
 const { spawn } = require('child_process');
 
 // Load .env file if present
@@ -55,14 +56,49 @@ const { sendPasswordResetEmail } = require('./mailer');
 const { generateRecommendations, analyzeUserGamerStyle } = require('./recommendationEngine');
 
 const app = express();
-const PORT = parseInt(process.env.PORT || '8080');
-const JWT_SECRET = process.env.JWT_SECRET || 'yt_playables_super_secure_jwt_secret_2026';
+const PORT = parseInt(process.env.PORT || '8001');
+const JWT_SECRET = process.env.JWT_SECRET || 'gamehost_super_secure_jwt_secret_2026';
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://gamehost.dev';
 
-// Directories
+// Directories & Logging
 const ROOT_DIR = __dirname;
 const UPLOADS_DIR = path.join(ROOT_DIR, 'uploads', 'avatars');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const LOG_FILE = path.join(DATA_DIR, 'gamehost.log');
+function logMessage(level, msg) {
+  const ts = new Date().toISOString();
+  const line = `[${ts}] [${level}] ${msg}\n`;
+  try { fs.appendFileSync(LOG_FILE, line); } catch(e) {}
+}
+
+// 1. Performance Compression (Gzip & Deflate)
+app.use(compression());
+
+// 2. Ultra-Detailed Request Logger
+app.use((req, res, next) => {
+  const start = Date.now();
+  const ip = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    const status = res.statusCode;
+    const msg = `${req.method} ${req.originalUrl || req.url} -> HTTP ${status} (${duration}ms) [IP: ${ip}]`;
+    if (status >= 500) {
+      console.error(`\x1b[31m[ERROR]\x1b[0m ${msg}`);
+      logMessage('ERROR', msg);
+    } else if (status >= 400) {
+      console.warn(`\x1b[33m[WARN]\x1b[0m ${msg}`);
+      logMessage('WARN', msg);
+    } else {
+      console.log(`\x1b[32m[INFO]\x1b[0m ${msg}`);
+      logMessage('INFO', msg);
+    }
+  });
+  next();
+});
 
 // Middlewares
 app.use(cors({ origin: true, credentials: true }));
@@ -70,12 +106,57 @@ app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// 3. Unity WebGL MIME Types & Asset Optimization
+app.use((req, res, next) => {
+  const p = req.path.toLowerCase();
+  if (p.endsWith('.wasm.unityweb') || p.endsWith('.wasm')) {
+    res.setHeader('Content-Type', 'application/wasm');
+    res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+  } else if (p.endsWith('.data.unityweb') || p.endsWith('.bundle')) {
+    res.setHeader('Content-Type', 'application/octet-stream');
+    res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+  } else if (p.endsWith('.framework.js.unityweb') || p.endsWith('.loader.js')) {
+    res.setHeader('Content-Type', 'application/javascript');
+    res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+  } else if (p.endsWith('.png') || p.endsWith('.webp') || p.endsWith('.jpg') || p.endsWith('.jpeg')) {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+  }
+  next();
+});
+
+// 4. Transparent On-Demand CDN Proxy for Game Assets
+app.use('/SlimeWarriorAgeofWar/StreamingAssets', (req, res, next) => {
+  const relPath = req.path.replace(/^\//, '');
+  if (!relPath) return next();
+  const localFile = path.join(ROOT_DIR, 'SlimeWarriorAgeofWar', 'StreamingAssets', relPath);
+  if (fs.existsSync(localFile) && fs.statSync(localFile).size > 0) {
+    return next(); // Static middleware serves it from disk
+  }
+
+  const cdnUrl = `https://8188165725076780743.playables.usercontent.goog/v/assets/StreamingAssets/${relPath}`;
+  console.log(`\x1b[36m[GameHost CDN Proxy]\x1b[0m Fetching on-demand asset: ${relPath}`);
+
+  https.get(cdnUrl, (remoteRes) => {
+    if (remoteRes.statusCode === 200) {
+      fs.mkdirSync(path.dirname(localFile), { recursive: true });
+      const fileStream = fs.createWriteStream(localFile);
+      remoteRes.pipe(fileStream);
+      res.setHeader('Content-Type', remoteRes.headers['content-type'] || 'application/octet-stream');
+      remoteRes.pipe(res);
+    } else {
+      next();
+    }
+  }).on('error', (err) => {
+    console.error(`[GameHost CDN Proxy] Error fetching ${relPath}:`, err.message);
+    next();
+  });
+});
+
 // Static file routes
 app.use('/uploads/avatars', express.static(UPLOADS_DIR, { maxAge: '7d' }));
 app.use(express.static(ROOT_DIR, {
   extensions: ['html', 'htm'],
   setHeaders: (res, path) => {
-    // Enable cross-origin isolation if needed for WebAssembly
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   }
 }));
@@ -126,14 +207,13 @@ async function verifyTurnstile(token, ip) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   const enforce = process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1';
 
-  // If Turnstile is not enforced and no secret key is present, pass
-  if (!enforce && (!secret || secret === 'x')) {
+  // If secret is dummy placeholder 'x' or empty, ALWAYS pass in test/dev mode
+  if (!secret || secret === 'x') {
     return { success: true };
   }
 
-  // If secret is placeholder 'x' or empty, bypass in test mode with a warning
-  if (!secret || secret === 'x') {
-    console.warn('[Turnstile] Secret key is placeholder "x" or empty. Skipping verification in dev/test mode.');
+  // If Turnstile is not enforced, pass
+  if (!enforce) {
     return { success: true };
   }
 
@@ -197,8 +277,9 @@ async function verifyTurnstile(token, ip) {
 // Config endpoint for client-side keys
 app.get('/api/config', (req, res) => {
   res.json({
-    turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '',
-    turnstileEnforce: process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1'
+    turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SITE_KEY !== 'x') ? process.env.TURNSTILE_SITE_KEY : '',
+    turnstileEnforce: process.env.TURNSTILE_ENFORCE === 'true' || process.env.TURNSTILE_ENFORCE === '1',
+    googleClientId: process.env.GOOGLE_CLIENT_ID || ''
   });
 });
 
@@ -296,6 +377,80 @@ app.post('/api/auth/login', async (req, res) => {
   } catch(err) {
     console.error('Login error:', err);
     res.status(500).json({ error: 'Giriş sırasında bir hata oluştu.' });
+  }
+});
+
+// Google OAuth Sign-In
+app.post('/api/auth/google', async (req, res) => {
+  try {
+    const { credential } = req.body;
+    if (!credential) {
+      return res.status(400).json({ error: 'Google kimlik bilgisi (credential) eksik.' });
+    }
+
+    // Verify token with Google TokenInfo API
+    const googleVerifyUrl = `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`;
+    const googleData = await new Promise((resolve, reject) => {
+      https.get(googleVerifyUrl, (gRes) => {
+        let body = '';
+        gRes.on('data', chunk => body += chunk);
+        gRes.on('end', () => {
+          try {
+            resolve(JSON.parse(body));
+          } catch(e) {
+            reject(new Error('Google yanıtı çözümlenemedi.'));
+          }
+        });
+      }).on('error', reject);
+    });
+
+    if (googleData.error_description || !googleData.email) {
+      console.warn('[Google Auth] Token verification failed:', googleData.error_description);
+      return res.status(400).json({ error: 'Geçersiz Google oturum belirteci: ' + (googleData.error_description || '') });
+    }
+
+    const email = googleData.email.toLowerCase().trim();
+    let user = await DB.findUserByEmail(email);
+
+    if (!user) {
+      // Create user from Google profile
+      let baseUsername = (googleData.name || googleData.given_name || email.split('@')[0])
+        .replace(/[^a-zA-Z0-9_]/g, '')
+        .slice(0, 20);
+      if (!baseUsername) baseUsername = 'player';
+
+      let candidateUsername = baseUsername;
+      let counter = 1;
+      while (await DB.findUserByUsername(candidateUsername)) {
+        candidateUsername = `${baseUsername}${counter++}`;
+      }
+
+      const randomPassword = crypto.randomBytes(16).toString('hex');
+      const salt = await bcrypt.genSalt(10);
+      const hash = await bcrypt.hash(randomPassword, salt);
+      user = await DB.createUser(email, candidateUsername, hash);
+
+      if (googleData.picture) {
+        await DB.updateUserAvatar(user.id, googleData.picture);
+        user.avatar_url = googleData.picture;
+      }
+    }
+
+    const token = jwt.sign({ id: user.id, email: user.email, username: user.username }, JWT_SECRET, { expiresIn: '30d' });
+
+    res.cookie('token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 30 * 24 * 60 * 60 * 1000,
+      sameSite: 'lax'
+    });
+
+    const safeUser = { id: user.id, email: user.email, username: user.username, avatar_url: user.avatar_url };
+    console.log(`\x1b[32m[Google Auth]\x1b[0m Successful sign-in for: ${safeUser.email} (${safeUser.username})`);
+    res.json({ status: 'ok', user: safeUser, token });
+  } catch(err) {
+    console.error('[Google Auth] Error:', err);
+    res.status(500).json({ error: 'Google ile giriş sırasında hata oluştu: ' + err.message });
   }
 });
 
@@ -645,7 +800,7 @@ async function start() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log('==================================================');
-    console.log(`🎮 YouTube Playables Hub Full-Stack Engine Running`);
+    console.log(`🎮 GameHost Full-Stack Engine Running`);
     console.log(`📍 Local:   http://localhost:${PORT}`);
     console.log(`🌐 Public:  ${APP_BASE_URL}`);
     console.log(`💾 DB:      ${DB.isPostgres() ? 'PostgreSQL' : 'Persistent Local Storage'}`);
