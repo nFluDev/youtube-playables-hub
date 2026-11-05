@@ -61,9 +61,9 @@ def get_game_asset_url(playable_id):
         print(f"Error getting asset url for {playable_id}: {e}")
     return None
 
-def download_file(url, dest_path):
+def download_file(url, dest_path, force=False):
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-    if os.path.exists(dest_path) and os.path.getsize(dest_path) > 0:
+    if not force and os.path.exists(dest_path) and os.path.getsize(dest_path) > 0:
         return True
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -105,6 +105,11 @@ def resolve_unity_webgl(base_url, html, dest_dir):
         bprefix = m_bu.group(1).rstrip('/')
         for m_name in re.finditer(r'(?:Build\.[a-zA-Z0-9_.]+\.unityweb|Build\.loader\.js)', html):
             unity_files.add(f"{bprefix}/{m_name.group(0)}")
+
+    # Extract any direct Build/... references from html
+    m_all_build = re.findall(r'Build/[a-zA-Z0-9_\-.]+\.(?:loader\.js|framework\.js\.unityweb|data\.unityweb|wasm\.unityweb|wasm|data|js)', html)
+    for b in m_all_build:
+        unity_files.add(b.lstrip('./').lstrip('/'))
 
     # Check style.css if downloaded
     td_style_url = f"{base_url}/TemplateData/style.css"
@@ -196,6 +201,63 @@ def resolve_construct3(base_url, html, dest_dir):
 
     return c3_files
 
+def resolve_playgama(base_url, html, dest_dir):
+    """Detect and download Playgama bridge, config, sound, and Unity build assets."""
+    pg_files = set()
+    is_playgama = 'playgama' in html.lower() or 'playgama-bridge' in html.lower()
+
+    # Always check if bridge files exist or are referenced
+    m_scripts = re.findall(r'src=[\"\']([^\"\']*playgama[^\"\']*)[\"\']', html, re.I)
+    for s in m_scripts:
+        clean_s = s.lstrip('./').lstrip('/')
+        pg_files.add(clean_s)
+
+    common_pg = [
+        'playgama-bridge-unity.js',
+        'playgama-bridge.js',
+        'playgama-bridge-config.json',
+        'playgama.mp3'
+    ]
+    if is_playgama:
+        for c in common_pg:
+            pg_files.add(c)
+
+    # 1. Download and parse playgama-bridge-config.json if possible
+    cfg_url = f"{base_url}/playgama-bridge-config.json"
+    cfg_path = os.path.join(dest_dir, "playgama-bridge-config.json")
+    if download_file(cfg_url, cfg_path, force=True):
+        pg_files.add("playgama-bridge-config.json")
+        try:
+            with open(cfg_path, 'r', errors='ignore') as fp:
+                cfg_data = json.load(fp)
+            platforms = cfg_data.get('platforms', {})
+            for p_key, p_val in platforms.items():
+                if isinstance(p_val, dict) and 'loadingSound' in p_val:
+                    snd_url = p_val['loadingSound'].get('url')
+                    if snd_url:
+                        pg_files.add(snd_url.lstrip('./').lstrip('/'))
+        except Exception:
+            pass
+
+    # 2. Download and parse playgama-bridge-unity.js to extract Unity Build loader & assets
+    unity_js_url = f"{base_url}/playgama-bridge-unity.js"
+    unity_js_path = os.path.join(dest_dir, "playgama-bridge-unity.js")
+    if download_file(unity_js_url, unity_js_path, force=True):
+        pg_files.add("playgama-bridge-unity.js")
+        try:
+            with open(unity_js_path, 'r', errors='ignore') as fp:
+                js_content = fp.read()
+            matches = re.findall(r'Build/[a-zA-Z0-9_\-.]+\.(?:loader\.js|framework\.js\.unityweb|data\.unityweb|wasm\.unityweb|wasm|data|js)', js_content)
+            for m in matches:
+                pg_files.add(m.lstrip('./').lstrip('/'))
+            for key in ['loaderUrl', 'dataUrl', 'frameworkUrl', 'codeUrl']:
+                for m in re.finditer(rf'{key}\s*:\s*[\"\']([^\"\']+)[\"\']', js_content):
+                    pg_files.add(m.group(1).lstrip('./').lstrip('/'))
+        except Exception:
+            pass
+
+    return pg_files
+
 def download_full_game(game_info):
     pid = game_info.get("id")
     title = game_info.get("title", pid)
@@ -239,6 +301,7 @@ def download_full_game(game_info):
     # Collect assets from all engine resolvers
     all_assets = set()
     all_assets.update(resolve_unity_webgl(base_url, html, dest_dir))
+    all_assets.update(resolve_playgama(base_url, html, dest_dir))
     all_assets.update(resolve_cocos_creator(base_url, html, dest_dir))
     all_assets.update(resolve_construct3(base_url, html, dest_dir))
 

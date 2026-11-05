@@ -19,6 +19,31 @@
   var pauseListeners = [];
   var resumeListeners = [];
 
+  function dismissLingeringLogos() {
+    try {
+      // If Playgama or any bridge loading screen is still covering the screen, dismiss it safely
+      var splashOverlays = document.querySelectorAll('.fullscreen, .playgama-loading, #bridge-loading, [id^="bridge-loading"]');
+      for (var i = 0; i < splashOverlays.length; i++) {
+        var el = splashOverlays[i];
+        if (el && el.id !== 'canvas' && el.tagName !== 'CANVAS') {
+          el.style.transition = 'opacity 0.4s ease';
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+          (function(elem) {
+            setTimeout(function() {
+              if (elem && elem.parentNode) elem.parentNode.removeChild(elem);
+            }, 450);
+          })(el);
+        }
+      }
+    } catch(e) {}
+  }
+
+  // Auto safety watch: Clear stuck splash overlays once Unity canvas is ready
+  setTimeout(function() {
+    dismissLingeringLogos();
+  }, 5000);
+
   // ============================================================
   // 1. YOUTUBE PLAYABLES SDK (ytgame)
   // ============================================================
@@ -28,9 +53,11 @@
   window.ytgame.game = {
     firstFrameReady: function() {
       console.log('[PlayablesMock] ytgame.game.firstFrameReady()');
+      dismissLingeringLogos();
     },
     gameReady: function() {
       console.log('[PlayablesMock] ytgame.game.gameReady()');
+      dismissLingeringLogos();
     },
     saveData: function(data) {
       try {
@@ -83,7 +110,14 @@
       if (typeof callback === 'function') resumeListeners.push(callback);
     },
     getLanguage: function() {
-      return navigator.language || 'en';
+      var lang = (navigator.language || 'en').slice(0, 2);
+      var p = Promise.resolve(lang);
+      p.toString = function() { return lang; };
+      p.valueOf = function() { return lang; };
+      if (typeof Symbol !== 'undefined' && Symbol.toPrimitive) {
+        p[Symbol.toPrimitive] = function() { return lang; };
+      }
+      return p;
     }
   };
 

@@ -385,6 +385,17 @@ app.use(async (req, res, next) => {
         } else if (isIndex && !isFallback && remoteRes.statusCode === 404) {
           // If /index.html is 404, try root path / with trailing slash (H5Games standard)
           fetchAndStream(`${cdnBase}/`, true);
+        } else if (subPath.toLowerCase().endsWith('.loader.js') && remoteRes.statusCode === 404) {
+          // Fallback to standard Unity WebGL loader if specific hash loader 404s
+          const fallbackLoader = path.join(ROOT_DIR, 'BikeHill3D', 'Build', 'WebGL.loader.js');
+          if (fs.existsSync(fallbackLoader)) {
+            fs.mkdirSync(path.dirname(localFile), { recursive: true });
+            fs.copyFileSync(fallbackLoader, localFile);
+            res.setHeader('Content-Type', 'application/javascript');
+            console.log(`\x1b[33m[GameHost Auto-Downloader]\x1b[0m 🔄 Provided standard Unity WebGL loader fallback for: ${game.folder}/${subPath}`);
+            return res.sendFile(localFile);
+          }
+          next();
         } else {
           next();
         }
