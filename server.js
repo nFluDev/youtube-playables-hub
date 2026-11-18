@@ -309,8 +309,8 @@ app.use(async (req, res, next) => {
   const subPath = parts.slice(1).join('/');
 
   const game = folderToGameMap.get(folderName.toLowerCase());
-  if (!game) {
-    return next(); // Not a game folder
+  if (!game || game.local) {
+    return next(); // Not a game folder, or a locally built game ("local": true) with no CDN source
   }
 
   const localFileInGames = path.join(GAMES_DIR, game.folder, subPath || 'index.html');

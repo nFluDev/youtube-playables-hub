@@ -726,6 +726,17 @@
       border: none;
     }
 
+    /* Yatay oyunlar (catalog "orientation": "landscape"): telefon boyutu yerine geniş pencere.
+       Oyun alanı 640x550 oranında, başlık çubuğu ~52px. */
+    .player-modal.landscape.pos-center .player-window {
+      width: min(96vw, calc((94vh - 52px) * 1.1636), 1280px);
+      height: calc(min(96vw, calc((94vh - 52px) * 1.1636), 1280px) / 1.1636 + 52px);
+    }
+    .player-modal.landscape.pos-floating .player-window {
+      width: 820px;
+      height: 757px;
+    }
+
     /* Player Window */
     .player-window {
       background: #0f131a;
@@ -1273,7 +1284,8 @@
       .grid-view { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
       .player-modal.pos-left .player-window,
       .player-modal.pos-right .player-window,
-      .player-modal.pos-center .player-window {
+      .player-modal.pos-center .player-window,
+      .player-modal.landscape.pos-center .player-window {
         width: 100vw;
         height: 100vh;
         border-radius: 0;
@@ -2311,12 +2323,16 @@
     });
 
     // 1. Favoriler en üste!
-    // 2. İndirilenler ikinci sırada
-    // 3. İsim alfabetik
+    // 2. Öne çıkarılanlar (catalog "pinned": true)
+    // 3. İndirilenler
+    // 4. İsim alfabetik
     filtered.sort((a, b) => {
       const aFav = favorites.has(a.id) ? 1 : 0;
       const bFav = favorites.has(b.id) ? 1 : 0;
       if (aFav !== bFav) return bFav - aFav;
+      const aPin = a.pinned ? 1 : 0;
+      const bPin = b.pinned ? 1 : 0;
+      if (aPin !== bPin) return bPin - aPin;
       const aDl = a.downloaded ? 1 : 0;
       const bDl = b.downloaded ? 1 : 0;
       if (aDl !== bDl) return bDl - aDl;
@@ -2454,7 +2470,8 @@
     currentPosition = pos;
     localStorage.setItem('yt_playables_pos', pos);
 
-    playerModal.className = `player-modal open pos-${pos} ${isBackdropTransparent ? 'backdrop-transparent' : ''}`;
+    const isLandscape = activeGame && activeGame.orientation === 'landscape';
+    playerModal.className = `player-modal open pos-${pos} ${isBackdropTransparent ? 'backdrop-transparent' : ''} ${isLandscape ? 'landscape' : ''}`;
     dockBtns.forEach(b => b.classList.toggle('active', b.dataset.pos === pos));
 
     // Reset inline styles if switching out of floating
