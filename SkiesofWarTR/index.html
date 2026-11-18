@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skies of War (Türkçe)</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bar: #121821;
+    --line: #243040;
+    --text: #d7e2ee;
+    --muted: #8a9bb0;
+    --accent: #ff6600;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 8px 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0 auto 0 0; font-weight: 600; letter-spacing: .02em; }
+  header h1 span { color: var(--muted); font-weight: 400; }
+  .group { display: flex; gap: 4px; }
+  button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button[aria-pressed="true"] { border-color: var(--accent); color: #fff; background: rgba(255,102,0,.15); }
+  main { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 12px; }
+  #stage { background: #000; box-shadow: 0 0 0 1px var(--line); }
+  #stage:fullscreen { box-shadow: none; }
+  #stage ruffle-player, #stage ruffle-object { display: block; width: 100%; height: 100%; }
+  #hint { color: var(--muted); font-size: 12px; padding: 0 16px 8px; text-align: center; }
+  @media (max-width: 640px) { header h1 span { display: none; } }
+  /* Embedded in the Playables hub iframe: no own chrome, game fills the frame */
+  .embedded body { background: #000; }
+  .embedded header, .embedded #hint { display: none; }
+  .embedded main { padding: 0; overflow: hidden; }
+  .embedded #stage { box-shadow: none; }
+</style>
+<script>
+  // Inside the hub's player window (an iframe) or with ?embed: hide the page chrome.
+  var EMBED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })()
+    || new URLSearchParams(location.search).has("embed");
+  if (EMBED) document.documentElement.classList.add("embedded");
+</script>
+</head>
+<body>
+<header>
+  <h1>Skies of War <span>· Türkçe</span></h1>
+  <div class="group" role="group" aria-label="Görüntü boyutu">
+    <button data-scale="fit" aria-pressed="true">Ekrana sığdır</button>
+    <button data-scale="2">2x</button>
+    <button data-scale="1">1x</button>
+  </div>
+  <button id="fs">Tam ekran</button>
+</header>
+<main><div id="stage"></div></main>
+<div id="hint">Kontroller: uçak fareyi takip eder · Sol tık: ateş · BOŞLUK: mini harita · C: silah değiştir · R: tonoz · CTRL: helikopter askı modu · Uçağın üzerine gelip tıkla: silah menüsü</div>
+
+<script>
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    publicPath: "./ruffle/",
+    polyfills: false,
+    autoplay: "on",
+    unmuteOverlay: "hidden",
+    splashScreen: false,
+    letterbox: "on",
+    scale: "showAll",
+    forceScale: true,
+    quality: "high",
+    backgroundColor: "#000000",
+    contextMenu: "rightClickOnly",
+    openUrlMode: "deny",
+    warnOnUnsupportedContent: false,
+    maxExecutionDuration: 120,
+    // The game relies on BitmapData.draw() for hit detection and for painting rails/airfields
+    // into the map. Only Ruffle's wgpu backends implement it; "webgl" and "canvas" silently skip
+    // it (targets become unhittable, bases vanish), so never let it fall back to those.
+    preferredRenderer: "wgpu-webgl",
+    logLevel: "error"
+  };
+  // ?renderer=wgpu-webgl|webgpu  (manual override for testing)
+  const rendererParam = new URLSearchParams(location.search).get("renderer");
+  if (rendererParam) window.RufflePlayer.config.preferredRenderer = rendererParam;
+</script>
+<script src="./ruffle/ruffle.js"></script>
+<script>
+  const W = 640, H = 550;
+  // wgpu-webgl needs WebGL2; without it Ruffle falls back to a backend that breaks this game.
+  (function () {
+    let ok = false;
+    try { ok = !!document.createElement("canvas").getContext("webgl2"); } catch (e) {}
+    if (!ok) {
+      const hint = document.getElementById("hint");
+      hint.style.display = "block";
+      hint.style.color = "#ff8a3d";
+      hint.textContent = "Uyarı: Tarayıcında WebGL2 kapalı ya da yok. Oyunda hedefler vurulamayabilir ve harita eksik çizilebilir. Güncel bir Chrome, Edge ya da Firefox kullan ve donanım hızlandırmayı aç.";
+    }
+  })();
+  const stage = document.getElementById("stage");
+  const main = document.querySelector("main");
+  const buttons = document.querySelectorAll("[data-scale]");
+  let mode = "fit";
+  if (!EMBED) { try { mode = localStorage.getItem("sow_scale") || "fit"; } catch (e) {} }
+  const PAD = EMBED ? 0 : 24;
+
+  function layout() {
+    let s;
+    if (document.fullscreenElement === stage) {
+      s = Math.min(screen.width / W, screen.height / H);
+    } else if (mode === "fit") {
+      const r = main.getBoundingClientRect();
+      s = Math.max(0.25, Math.min((r.width - PAD) / W, (r.height - PAD) / H));
+    } else {
+      s = Number(mode);
+    }
+    stage.style.width = Math.floor(W * s) + "px";
+    stage.style.height = Math.floor(H * s) + "px";
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scale === mode)));
+  }
+
+  buttons.forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.scale;
+    try { localStorage.setItem("sow_scale", mode); } catch (e) {}
+    layout();
+    player.focus();
+  }));
+  document.getElementById("fs").addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stage.requestFullscreen().catch(() => {});
+  });
+  addEventListener("resize", layout);
+  document.addEventListener("fullscreenchange", () => { layout(); player.focus(); });
+
+  // Space/arrow keys must reach the game, not scroll the page.
+  addEventListener("keydown", e => {
+    if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key) && e.target === document.body) e.preventDefault();
+  });
+
+  const ruffle = window.RufflePlayer.newest();
+  const player = ruffle.createPlayer();
+  player.tabIndex = 0;
+  stage.appendChild(player);
+  layout();
+  const api = typeof player.ruffle === "function" ? player.ruffle() : player;
+  Promise.resolve(api.load({ url: "game.swf" })).then(() => player.focus());
+</script>
+</body>
+</html>
